@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>時間走ペース換算表 ＆ VDOT 中長距離トレーニング目安表</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            zoneE: '#10b981',
+            zoneM: '#06b6d4',
+            zoneT: '#f59e0b',
+            zoneI: '#f43f5e',
+            zoneR: '#8b5cf6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      body { background: white !important; color: black !important; font-size: 9.5px; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      table { page-break-inside: auto; width: 100% !important; }
+      tr { page-break-inside: avoid; page-break-after: auto; }
+      thead { display: table-header-group; }
+      th, td { position: static !important; }
+      .shadow-sm, .shadow-md, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+      .border { border-color: #cbd5e1 !important; }
+
+      body.printing-group-sheet > header,
+      body.printing-group-sheet > nav,
+      body.printing-group-sheet > main,
+      body.printing-group-sheet > footer {
+        display: none !important;
+      }
+      body.printing-group-sheet #groupSheetModal {
+        position: static !important;
+        display: block !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+      body.printing-group-sheet #groupSheetModal > div {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+
+    body.in-page-print-mode {
+      background: white !important;
+    }
+    body.in-page-print-mode .no-print {
+      display: none !important;
+    }
+    body.in-page-print-mode .print-only {
+      display: block !important;
+    }
+    body.in-page-print-mode #inPagePrintToolbar {
+      display: flex !important;
+    }
+    body.in-page-print-mode.printing-group-sheet > header,
+    body.in-page-print-mode.printing-group-sheet > nav,
+    body.in-page-print-mode.printing-group-sheet > main,
+    body.in-page-print-mode.printing-group-sheet > footer {
+      display: none !important;
+    }
+    body.in-page-print-mode.printing-group-sheet #groupSheetModal {
+      position: static !important;
+      display: block !important;
+      background: white !important;
+      padding: 16px !important;
+    }
+    body.in-page-print-mode.printing-group-sheet #groupSheetModal > div {
+      max-width: 1100px !important;
+      margin: 0 auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    /* タイトル行＆左端列固定（縦横スクロール対応） */
+    .sticky-table-wrap {
+      max-height: 68vh;
+      overflow: auto;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sticky-table-wrap thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .sticky-col-group {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+    }
+    .sticky-col-pace {
+      position: sticky;
+      left: 6rem;
+      z-index: 15;
+    }
+    .sticky-col-pace-narrow {
+      position: sticky;
+      left: 5rem;
+      z-index: 15;
+    }
+    .sticky-col-left0 {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+    }
+    .sticky-table-wrap thead th.sticky-col-group,
+    .sticky-table-wrap thead th.sticky-col-pace,
+    .sticky-table-wrap thead th.sticky-col-pace-narrow,
+    .sticky-table-wrap thead th.sticky-col-left0 {
+      z-index: 35;
+    }
+    /* VDOT表：2段タイトル行の完全固定（ペース帯＋距離行） */
+    #vdotTable thead tr.vdot-head-row1 th {
+      position: sticky;
+      top: 0;
+      height: 48px;
+      z-index: 25;
+      box-shadow: inset 0 -1px 0 #cbd5e1;
+    }
+    #vdotTable thead tr.vdot-head-row2 th {
+      position: sticky;
+      top: 48px;
+      z-index: 24;
+      box-shadow: inset 0 -2px 0 #94a3b8;
+    }
+    #vdotTable thead tr.vdot-head-row1 th.sticky-col-group,
+    #vdotTable thead tr.vdot-head-row1 th.sticky-col-pace {
+      z-index: 36;
+    }
+    #vdotTable thead tr.vdot-head-row2 th.sticky-col-group,
+    #vdotTable thead tr.vdot-head-row2 th.sticky-col-pace {
+      z-index: 35;
+    }
+    body.mobile-view-mode #vdotTable thead tr.vdot-head-row1 th {
+      height: 40px;
+    }
+    body.mobile-view-mode #vdotTable thead tr.vdot-head-row2 th {
+      top: 40px;
+    }
+
+    /* スマホ最適化表示モード */
+    body.mobile-view-mode {
+      background: #e2e8f0;
+    }
+    body.mobile-view-mode .mobile-frame-container {
+      max-width: 430px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+      background: #f8fafc;
+      box-shadow: 0 0 24px rgba(15, 23, 42, 0.12);
+    }
+    body.mobile-view-mode header .mobile-header-inner {
+      max-width: 430px !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      padding-top: 8px !important;
+      padding-bottom: 8px !important;
+    }
+    body.mobile-view-mode .sticky-table-wrap {
+      max-height: 58vh;
+    }
+    body.mobile-view-mode:not(.mobile-show-group-col) .mobile-hide-col {
+      display: none !important;
+    }
+    body.mobile-view-mode:not(.mobile-show-group-col) .sticky-col-pace,
+    body.mobile-view-mode:not(.mobile-show-group-col) .sticky-col-pace-narrow {
+      left: 0 !important;
+    }
+    body.mobile-view-mode #tableRun1to10 th,
+    body.mobile-view-mode #tableRun1to10 td,
+    body.mobile-view-mode #tableRun10to25 th,
+    body.mobile-view-mode #tableRun10to25 td,
+    body.mobile-view-mode #vdotTable th,
+    body.mobile-view-mode #vdotTable td {
+      padding: 5px 4px !important;
+      font-size: 11px !important;
+    }
+    body.mobile-view-mode .mobile-only-bar {
+      display: flex !important;
+    }
+
+    @media print {
+      .sticky-table-wrap { max-height: none !important; overflow: visible !important; }
+      .sticky-table-wrap thead th,
+      #vdotTable thead tr.vdot-head-row1 th,
+      #vdotTable thead tr.vdot-head-row2 th,
+      .sticky-col-group,
+      .sticky-col-pace,
+      .sticky-col-pace-narrow,
+      .sticky-col-left0 { position: static !important; height: auto !important; box-shadow: none !important; }
+      body.mobile-view-mode .mobile-frame-container { max-width: 100% !important; box-shadow: none !important; }
+    }
+    body.in-page-print-mode .sticky-table-wrap { max-height: none !important; overflow: visible !important; }
+    body.in-page-print-mode .sticky-table-wrap thead th,
+    body.in-page-print-mode #vdotTable thead tr.vdot-head-row1 th,
+    body.in-page-print-mode #vdotTable thead tr.vdot-head-row2 th,
+    body.in-page-print-mode .sticky-col-group,
+    body.in-page-print-mode .sticky-col-pace,
+    body.in-page-print-mode .sticky-col-pace-narrow,
+    body.in-page-print-mode .sticky-col-left0 { position: static !important; height: auto !important; box-shadow: none !important; }
+    body.in-page-print-mode.mobile-view-mode .mobile-frame-container { max-width: 100% !important; box-shadow: none !important; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+
+  <!-- 画面内印刷プレビューモード用ツールバー -->
+  <div id="inPagePrintToolbar" class="hidden sticky top-0 z-50 bg-slate-900 text-white px-4 py-3 shadow-lg items-center justify-between flex-wrap gap-3 no-print-on-paper">
+    <div class="flex items-center gap-2.5">
+      <span class="px-2.5 py-1 bg-indigo-500 text-white text-xs font-bold rounded-md">🖨️ 印刷・PDFプレビュー表示中（A4横向き推奨）</span>
+      <span class="text-xs text-slate-300">このまま <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px] font-mono">Ctrl + P</kbd>（Macは <kbd class="px-1.5 py-0.5 bg-slate-700 rounded text-[11px] font-mono">⌘ + P</kbd>）または右のボタンから出力できます</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="btnExecNativePrint" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition">
+        🖨️ 印刷ダイアログを開く
+      </button>
+      <button id="btnOpenPrintNewTab" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition">
+        ↗ 別タブで開いて印刷
+      </button>
+      <button id="btnDownloadPrintHtml" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-lg transition">
+        💾 印刷用HTMLを保存 (確実)
+      </button>
+      <button id="btnExitPrintMode" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold rounded-lg transition">
+        ✕ 通常画面に戻る
+      </button>
+    </div>
+  </div>
+
+  <!-- 共通ヘッダー -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
+    <div class="mobile-header-inner max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-rose-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            時間走ペース換算 ＆ VDOT 目安表
+            <span class="inline-block ml-1 px-2 py-0.5 text-[11px] font-bold bg-indigo-100 text-indigo-700 rounded-md align-middle">中高生・部活指導統合版</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">1〜10分間走 / 10〜25分間走（トラック周回・逆算対応） ＆ VDOT走力指標・班別シート統合</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnToggleMobileView" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition shadow-sm" title="スマホ画面で見やすくレイアウトを切り替えます">
+          📱 スマホ表示: OFF
+        </button>
+        <button id="btnGroupSheetModal" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition shadow-sm">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          班別シート (<span id="groupBadgeCount">0</span>)
+        </button>
+        <button id="btnPaceGapModal" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+          I・Rの考え方
+        </button>
+        <button id="btnTheoryModal" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          計算式
+        </button>
+        <button id="btnWorkoutModal" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+          練習ガイド
+        </button>
+        <button id="btnPrint" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          印刷 / PDF
+        </button>
+        <button id="btnExportCsv" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          CSV出力
+        </button>
+      </div>
+    </div>
+
+    <!-- メインタブナビゲーション -->
+    <div class="bg-slate-100/90 border-t border-slate-200">
+      <div class="mobile-header-inner max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-1.5 overflow-x-auto py-2">
+        <button data-main-tab="run1to10" class="main-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition bg-indigo-600 text-white shadow-sm">
+          <span>🏃</span>
+          <span>1〜10分間走 ペース換算表</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded bg-white/20">2:30〜4:30/km</span>
+        </button>
+        <button data-main-tab="run10to25" class="main-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition bg-white text-slate-700 hover:bg-slate-50 border border-slate-200">
+          <span>⏱️</span>
+          <span>10〜25分間走 平均ペース表</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600">3:00〜5:00/km・両軸切替</span>
+        </button>
+        <button data-main-tab="vdot" class="main-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition bg-white text-slate-700 hover:bg-slate-50 border border-slate-200">
+          <span>📊</span>
+          <span>VDOT トレーニングゾーン表</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600">800m〜5000m</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mobile-frame-container flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 print-container">
+
+    <!-- 印刷時専用ヘッダー -->
+    <div class="hidden print-only mb-3 border-b-2 border-slate-800 pb-2">
+      <div class="flex items-baseline justify-between">
+        <h1 id="printMainTitle" class="text-base font-bold text-slate-900">1〜10分間走 ペース別到達距離 一覧表</h1>
+        <p id="printMetaInfo" class="text-xs font-semibold text-slate-600">1km 2:30〜4:30（10秒刻み）</p>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         共通：時間走 任意タイム・距離 即時逆算＆目標計算ツール
+         （タブ1・タブ2表示時に展開可能）
+    ========================================================= -->
+    <section id="timeRunSharedPanel" class="mb-5 no-print">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
+        <!-- 上段：共通オプション（トラック周回・班数・VDOT連携） -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-700">🏟️ トラック周回併記:</span>
+              <select id="trackLapSelect" class="bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-800 rounded-lg px-2.5 py-1.5 focus:ring-indigo-500">
+                <option value="0">OFF（距離 m のみ）</option>
+                <option value="200">1周 200m（校庭トラック）</option>
+                <option value="250">1周 250m（校庭トラック）</option>
+                <option value="300">1周 300m（校庭トラック）</option>
+                <option value="400">1周 400m（競技場トラック）</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 pl-2 border-l border-slate-200">
+              <span class="text-xs font-bold text-slate-700">👥 班数:</span>
+              <select id="trGroupCountSelect" class="bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-800 rounded-lg px-2.5 py-1.5 focus:ring-indigo-500">
+                <option value="4">4班 (A〜D)</option>
+                <option value="6">6班 (A〜F)</option>
+                <option value="8">8班 (A〜H)</option>
+              </select>
+            </div>
+            <button id="btnSyncVdotToTimeRun" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition" title="VDOTタブで設定したA〜H班のTペースに最も近い行へ自動で班を割り当てます">
+              🔗 VDOT班のTペースを連動反映
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnFilterOnlyTrGroups" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition">
+              選択した班のみ表に抽出: OFF
+            </button>
+            <button id="btnToggleQuickCalc" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+              ⚡ 任意の時間・距離から即時逆算
+            </button>
+            <button id="btnClearTrGroups" class="px-2.5 py-1.5 text-xs text-slate-500 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition">
+              班ハイライト解除
+            </button>
+          </div>
+        </div>
+
+        <!-- スマホ表示モード時の操作ガイド＆班割当列トグル -->
+        <div class="mobile-only-bar hidden flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-100 bg-indigo-50/70 px-2.5 py-2 rounded-xl text-[11px] text-indigo-900">
+          <span>📱 <strong>スマホ最適化中：</strong>表は縦横スクロールでタイトル行・ペース列が固定されます</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-bold text-indigo-800">
+            <input type="checkbox" id="toggleMobileShowGroupCol" class="rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500">
+            <span>班割当ボタン列を表示</span>
+          </label>
+        </div>
+
+        <!-- 班割当サマリーチップ（時間走タブ用） -->
+        <div id="trGroupSummaryBar" class="hidden flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100 text-xs">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- 即時逆算＆目標距離シミュレーター -->
+        <div id="quickCalcBox" class="bg-gradient-to-r from-indigo-50/80 via-slate-50 to-emerald-50/70 rounded-xl p-3.5 border border-indigo-100">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- 左：到達距離＆時間 → 平均ペース逆算 -->
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 shadow-xs">
+              <div class="text-xs font-bold text-indigo-900 mb-2 flex items-center justify-between">
+                <span>① 進んだ距離 → 平均ペースを逆算</span>
+                <span class="text-[10px] font-normal text-slate-500">例：15分間走で 3,850m 走った</span>
+              </div>
+              <div class="flex flex-wrap items-end gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">時間 (分:秒)</label>
+                  <div class="flex items-center gap-1 font-mono">
+                    <input type="number" id="calcDistMin" min="0" max="180" value="10" class="w-14 text-center border border-slate-300 rounded-lg px-1.5 py-1 text-xs bg-white">
+                    <span class="text-slate-400 font-bold">:</span>
+                    <input type="number" id="calcDistSec" min="0" max="59" value="0" class="w-14 text-center border border-slate-300 rounded-lg px-1.5 py-1 text-xs bg-white">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">進んだ距離 (m)</label>
+                  <input type="number" id="calcDistMeters" min="100" max="50000" step="10" value="2850" class="w-24 text-center font-mono border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white">
+                </div>
+                <button id="btnRunReversePace" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition shadow-xs">
+                  ペース算出
+                </button>
+              </div>
+              <div id="reversePaceResult" class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs">
+                <!-- Populated on init & click -->
+              </div>
+            </div>
+
+            <!-- 右：目標ペース＆時間 → 目標距離算出 -->
+            <div class="bg-white/90 rounded-xl p-3 border border-emerald-100 shadow-xs">
+              <div class="text-xs font-bold text-emerald-900 mb-2 flex items-center justify-between">
+                <span>② 目標ペース → 必要な到達距離を計算</span>
+                <span class="text-[10px] font-normal text-slate-500">例：3:45/km で 12分間走</span>
+              </div>
+              <div class="flex flex-wrap items-end gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">目標1kmペース</label>
+                  <div class="flex items-center gap-1 font-mono">
+                    <input type="number" id="calcPaceMin" min="2" max="10" value="3" class="w-12 text-center border border-slate-300 rounded-lg px-1.5 py-1 text-xs bg-white">
+                    <span class="text-slate-400 font-bold">:</span>
+                    <input type="number" id="calcPaceSec" min="0" max="59" value="45" class="w-14 text-center border border-slate-300 rounded-lg px-1.5 py-1 text-xs bg-white">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">走時間 (分)</label>
+                  <input type="number" id="calcPaceTimeMin" min="1" max="120" step="1" value="12" class="w-16 text-center font-mono border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white">
+                </div>
+                <button id="btnRunTargetDist" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition shadow-xs">
+                  距離算出
+                </button>
+              </div>
+              <div id="targetDistResult" class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs">
+                <!-- Populated on init & click -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: 1〜10分間走 ペース別到達距離 一覧表
+    ========================================================= -->
+    <section id="tabPanel_run1to10" class="tab-panel">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-gradient-to-r from-indigo-50/80 to-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-5 bg-indigo-600 rounded-full inline-block"></span>
+              1〜10分間走：1kmペース別 到達距離（m）一覧表
+            </h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">1km 2:30〜4:30（10秒刻み）× 1分〜10分（1分刻み）／ 距離は1m単位（四捨五入）。行クリックでピン留め、左端ボタンで班割当。</p>
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold">2:30〜2:50 速い</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">3:00〜3:20</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 font-semibold">3:30〜3:50</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">4:00〜4:30</span>
+          </div>
+        </div>
+
+        <!-- 表示時間列クイック切替（スマホでも1画面に収めやすい） -->
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-slate-500">表示列:</span>
+            <button data-r10-cols="all" class="r10-col-btn px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white transition">1〜10分 全て</button>
+            <button data-r10-cols="1-5" class="r10-col-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">1〜5分</button>
+            <button data-r10-cols="6-10" class="r10-col-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">6〜10分</button>
+          </div>
+          <span class="text-slate-400">📌 タイトル行・ペース列はスクロールしても固定されます</span>
+        </div>
+
+        <div class="sticky-table-wrap">
+          <table class="w-full text-center border-collapse text-xs sm:text-sm" id="tableRun1to10">
+            <thead id="theadRun1to10">
+              <!-- Dynamically rendered -->
+            </thead>
+            <tbody id="tbodyRun1to10" class="divide-y divide-slate-200 font-mono text-xs sm:text-sm">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 10〜25分間走 平均ペース一覧表（両軸切替対応）
+    ========================================================= -->
+    <section id="tabPanel_run10to25" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- タブ2専用 軸切替コントロール -->
+        <div class="px-4 py-3 bg-gradient-to-r from-emerald-50/80 to-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-5 bg-emerald-600 rounded-full inline-block"></span>
+              10〜25分間走：到達距離 ⇄ 平均ペース（3:00〜5:00/km）一覧表
+            </h2>
+            <p id="run10to25Subtitle" class="text-[11px] text-slate-500 mt-0.5">
+              モード切替で「ペース基準（到達距離を表示）」と「距離基準（平均ペースを表示）」の両方を参照できます。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 軸切替ボタン -->
+            <div class="inline-flex rounded-xl p-0.5 bg-slate-200/80 text-xs">
+              <button id="btnAxisByPace" class="px-3 py-1.5 rounded-lg font-bold bg-white text-emerald-800 shadow-sm transition">
+                ペース基準（到達距離 m）
+              </button>
+              <button id="btnAxisByDist" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition">
+                距離基準（平均ペース /km）
+              </button>
+            </div>
+
+            <!-- 距離基準モード時のみ表示：距離刻み＆範囲外表示オプション -->
+            <div id="distAxisControls" class="hidden flex items-center gap-2 pl-2 border-l border-slate-200">
+              <label class="text-xs font-semibold text-slate-600">距離刻み:</label>
+              <select id="distStepSelect" class="bg-white border border-slate-300 text-xs font-semibold text-slate-800 rounded-lg px-2 py-1 focus:ring-emerald-500">
+                <option value="200" selected>200m刻み (校庭1周)</option>
+                <option value="250">250m刻み</option>
+                <option value="400">400m刻み (競技場1周)</option>
+                <option value="500">500m刻み</option>
+              </select>
+              <label class="inline-flex items-center gap-1 cursor-pointer select-none text-[11px] text-slate-600">
+                <input type="checkbox" id="toggleShowOutOfRange" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                <span>3:00〜5:00外も薄字表示</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 凡例＆表示時間列クイック切替 -->
+        <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-slate-500">表示列:</span>
+            <button data-r25-cols="all" class="r25-col-btn px-2 py-1 rounded-lg font-bold bg-emerald-600 text-white transition">10〜25分 全て</button>
+            <button data-r25-cols="10-15" class="r25-col-btn px-2 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">10〜15分</button>
+            <button data-r25-cols="16-20" class="r25-col-btn px-2 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">16〜20分</button>
+            <button data-r25-cols="21-25" class="r25-col-btn px-2 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">21〜25分</button>
+            <button data-r25-cols="5step" class="r25-col-btn px-2 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">5分刻み(10･15･20･25)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold">3:00〜3:29</span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">3:30〜3:59</span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 font-semibold">4:00〜4:29</span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">4:30〜5:00</span>
+          </div>
+        </div>
+
+        <div class="sticky-table-wrap">
+          <table class="w-full text-center border-collapse text-[11px] sm:text-xs" id="tableRun10to25">
+            <thead id="theadRun10to25">
+              <!-- Dynamically rendered -->
+            </thead>
+            <tbody id="tbodyRun10to25" class="divide-y divide-slate-200 font-mono text-[11px] sm:text-xs">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: VDOT 走力指標＆トレーニングゾーン目安表（参考コード完全統合）
+    ========================================================= -->
+    <section id="tabPanel_vdot" class="tab-panel hidden">
+      <!-- Group Summary Printable Card -->
+      <div id="activeGroupBanner" class="hidden mb-5 bg-gradient-to-r from-emerald-50 via-teal-50 to-indigo-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 bg-emerald-600 text-white text-xs font-bold rounded-lg">📋 班別設定リスト（最大A〜Hの8班対応）</span>
+            <span class="text-xs text-slate-600 no-print">表の左端ボタンで各班の基準タイムを割り当てられます（自動保存・複数種目またぎ可）</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btnFilterOnlyGroups" class="px-3 py-1 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition">
+              選択した班のみ表に抽出: OFF
+            </button>
+            <button id="btnCopyGroupTextBanner" class="px-3 py-1 text-xs font-bold rounded-lg bg-white text-indigo-700 border border-indigo-300 hover:bg-indigo-50 transition">
+              📱 LINE/連絡網用コピー
+            </button>
+            <button id="btnOpenGroupSheetFromBanner" class="px-3 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              班別メニュー作成・拡大印刷シートを開く
+            </button>
+            <button id="btnClearAllGroups" class="px-2.5 py-1 text-xs text-slate-500 hover:text-rose-600 transition">
+              全解除
+            </button>
+          </div>
+        </div>
+        <div id="groupCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Controls Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-5 no-print">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <!-- Distance Selectors -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">種目選択:</span>
+            <button data-distance="800" class="dist-tab-btn active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition bg-indigo-600 text-white shadow-sm">
+              800m <span class="text-[10px] opacity-80">(1:50~3:10 / 2秒)</span>
+            </button>
+            <button data-distance="1500" class="dist-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              1500m <span class="text-[10px] opacity-75">(3:45~6:00 / 5秒)</span>
+            </button>
+            <button data-distance="3000" class="dist-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              3000m <span class="text-[10px] opacity-75">(8:00~12:00 / 5秒)</span>
+            </button>
+            <button data-distance="5000" class="dist-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              5000m <span class="text-[10px] opacity-75">(14:00~20:00 / 5秒)</span>
+            </button>
+            <button data-distance="custom" class="dist-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+              ⚡ 任意タイム計算
+            </button>
+          </div>
+
+          <!-- Filter & Search Input -->
+          <div class="flex items-center gap-2">
+            <div class="relative w-full sm:w-60">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0118 0z" />
+                </svg>
+              </div>
+              <input type="text" id="searchInput" placeholder="タイム・VDOT・大会目安で検索..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50 transition">
+            </div>
+            <button id="btnResetFilter" title="検索とピン留めをリセット" class="px-2.5 py-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition text-xs font-medium shrink-0">
+              リセット
+            </button>
+          </div>
+        </div>
+
+        <!-- Athlete Profile Mode Selector -->
+        <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 p-3 rounded-xl">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-700">🏃 選手タイプ・調整モード:</span>
+              <div class="inline-flex rounded-lg p-0.5 bg-slate-200/80 text-xs">
+                <button id="modeStandard" class="profile-mode-btn px-3 py-1 rounded-md font-semibold bg-white text-indigo-700 shadow-sm transition">
+                  ダニエルズ標準（長距離・駅伝基準）
+                </button>
+                <button id="modeMidDistance" class="profile-mode-btn px-3 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">
+                  中高生・中距離スピード型（800/1500m実戦補正）
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pl-2 border-l border-slate-200">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-700 font-medium">
+                <input type="checkbox" id="toggleTrackSeconds" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                <span>60〜99秒を秒表記（例: 72.0"）</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-700 font-medium">
+                <input type="checkbox" id="toggleShowMidLaps" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                <span>中間距離（300m・600m・800m）を表示</span>
+              </label>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-500" id="modeDescription">
+            ※原典基準：E＝62〜71%幅、M＝マラソン逆算、T＝88%、I＝99% VO2max、R＝107% VO2max。
+          </div>
+        </div>
+
+        <!-- 班数設定＆気象コンディション補正バー -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 bg-indigo-50/40 p-3 rounded-xl border border-indigo-100/80">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-700">👥 班の数:</span>
+              <select id="groupCountSelect" class="bg-white border border-slate-300 text-xs font-semibold text-slate-700 rounded-lg px-2.5 py-1 focus:ring-indigo-500">
+                <option value="4">4班 (A〜D班)</option>
+                <option value="6">6班 (A〜F班)</option>
+                <option value="8">8班 (A〜H班)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-1.5 pl-3 border-l border-slate-200">
+              <span class="text-xs font-bold text-slate-700">🌡️ 気象・暑熱ペース補正:</span>
+              <select id="weatherAdjustSelect" class="bg-white border border-slate-300 text-xs font-semibold text-slate-700 rounded-lg px-2.5 py-1 focus:ring-indigo-500">
+                <option value="0">補正なし（通常 〜18℃）</option>
+                <option value="3">やや暑い（20〜24℃: E/M/T/I +3秒/km）</option>
+                <option value="7">高温注意（25〜28℃: E/M/T/I +7秒/km）</option>
+                <option value="12">酷暑・夏合宿（29℃〜: E/M/T/I +12秒/km）</option>
+                <option value="5">強風・クロカン（不整地: E/M/T/I +5秒/km）</option>
+              </select>
+            </div>
+          </div>
+          <div id="weatherAdjustNotice" class="text-[11px] font-medium text-slate-500">
+            💡 大所帯の部活では6班・8班に拡張可能。夏場は暑熱補正でオーバートレーニングを防止できます。
+          </div>
+        </div>
+
+        <!-- Custom Calculator Drawer -->
+        <div id="customCalculatorDrawer" class="hidden mt-4 pt-4 border-t border-slate-100">
+          <div class="bg-indigo-50/60 rounded-xl p-4 border border-indigo-100 flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-wrap items-end gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">競技種目 / 距離</label>
+                <select id="customDistSelect" class="bg-white border border-slate-300 text-xs rounded-lg px-3 py-2 focus:ring-indigo-500">
+                  <option value="800">800 m</option>
+                  <option value="1500">1500 m</option>
+                  <option value="3000" selected>3000 m</option>
+                  <option value="5000">5000 m</option>
+                  <option value="10000">10000 m</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">タイム (分 : 秒.小数)</label>
+                <div class="flex items-center gap-1.5 font-mono">
+                  <input type="number" id="customMin" placeholder="分" min="0" max="99" value="9" class="w-16 text-center border border-slate-300 rounded-lg px-2 py-1.5 text-sm bg-white">
+                  <span class="text-slate-400 font-bold">:</span>
+                  <input type="number" id="customSec" placeholder="秒" min="0" max="59.9" step="0.1" value="30" class="w-20 text-center border border-slate-300 rounded-lg px-2 py-1.5 text-sm bg-white">
+                </div>
+              </div>
+              <button id="btnCalculateCustom" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition shadow-sm">
+                ＋ ゾーン算出・追加
+              </button>
+              <span id="customCalcFeedback" class="text-xs text-indigo-700 font-medium self-center"></span>
+            </div>
+            <button id="btnClearCustomRows" class="px-3 py-1.5 text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+              履歴をすべてクリア
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-slate-400">ゾーン:</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> <strong>E</strong> ジョグ
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-200">
+              <span class="w-2 h-2 rounded-full bg-cyan-500"></span> <strong>M</strong> ペース走
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> <strong>T</strong> 閾値/クルーズ
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> <strong>I</strong> インターバル(1000/800/400)
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200">
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span> <strong>R</strong> レペ(600/400/300/200)
+            </span>
+          </div>
+          <div class="text-slate-400 text-right flex flex-wrap items-center gap-3">
+            <span class="text-[11px] text-slate-500">💡 左端の<strong>[A]〜[D]</strong>で班登録 / 行クリックでピン留め / <strong>[詳細]</strong>で全距離ラップ表示</span>
+            <span>表示: <span id="recordCount" class="font-bold text-slate-700">0</span> 件</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-1.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500 no-print">
+          <span>📌 ペース帯タイトル行（E / M / T / I / R）と左端列はスクロールしても常に固定されます</span>
+          <span class="hidden sm:inline text-slate-400">縦横スクロール対応</span>
+        </div>
+        <div class="sticky-table-wrap">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm" id="vdotTable">
+            <thead>
+              <tr class="vdot-head-row1 bg-slate-100 text-slate-700 font-semibold select-none">
+                <th scope="col" class="sticky-col-group mobile-hide-col py-2 px-1.5 text-center bg-slate-200 text-slate-700 w-24 min-w-[6rem] border-r border-slate-300 no-print">班割当</th>
+                <th scope="col" class="sticky-col-pace py-2 px-2.5 text-center bg-slate-200 text-slate-800 w-32 min-w-[7.5rem] border-r border-slate-300 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">タイム / 目安</th>
+                <th scope="col" class="py-2 px-2.5 text-center bg-slate-100 text-slate-700 w-16 border-l border-slate-200">VDOT</th>
+                <th scope="col" class="py-2 px-2.5 text-center border-l border-emerald-300 border-t-4 border-t-emerald-500 bg-emerald-100 text-emerald-950 whitespace-nowrap">
+                  E (ジョグ)<span class="block text-[10px] font-normal text-emerald-800">/ 1km</span>
+                </th>
+                <th scope="col" class="py-2 px-2.5 text-center border-l border-cyan-300 border-t-4 border-t-cyan-500 bg-cyan-100 text-cyan-950 whitespace-nowrap">
+                  M (ペース走)<span class="block text-[10px] font-normal text-cyan-800">/ 1km</span>
+                </th>
+                <th scope="col" class="py-2 px-2 text-center border-l border-amber-300 border-t-4 border-t-amber-500 bg-amber-100 text-amber-950 whitespace-nowrap" colspan="2">
+                  T ペース (閾値・PR)
+                  <span class="block text-[10px] font-normal text-amber-800">1km | 400m</span>
+                </th>
+                <th id="thZoneI" scope="col" class="py-2 px-2 text-center border-l border-rose-300 border-t-4 border-t-rose-500 bg-rose-100 text-rose-950 whitespace-nowrap" colspan="3">
+                  I ペース (VO2maxインターバル)
+                  <span class="block text-[10px] font-normal text-rose-800">1000m | 800m | 400m</span>
+                </th>
+                <th id="thZoneR" scope="col" class="py-2 px-2 text-center border-l border-purple-300 border-t-4 border-t-purple-500 bg-purple-100 text-purple-950 whitespace-nowrap" colspan="4">
+                  R ペース (レペティション・スピード技術)
+                  <span class="block text-[10px] font-normal text-purple-800">600m | 400m | 300m | 200m</span>
+                </th>
+                <th scope="col" class="py-2 px-2 text-center border-l border-slate-300 bg-slate-100 text-slate-600 no-print whitespace-nowrap">
+                  詳細
+                </th>
+              </tr>
+              <tr class="vdot-head-row2 bg-slate-50 text-[11px] text-slate-600 font-semibold select-none">
+                <th id="subThGroupRange" class="sticky-col-group mobile-hide-col py-1.5 px-1.5 text-center bg-slate-100 text-slate-600 w-24 min-w-[6rem] border-r border-slate-300 no-print">A 〜 D</th>
+                <th class="sticky-col-pace py-1.5 px-2.5 text-center bg-slate-100 text-slate-700 w-32 min-w-[7.5rem] border-r border-slate-300 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">目標タイム</th>
+                <th class="py-1.5 px-2 text-center bg-slate-50 border-l border-slate-200">指数</th>
+                <th class="py-1.5 px-2.5 text-center border-l border-emerald-200 bg-emerald-50 text-emerald-900">1km</th>
+                <th class="py-1.5 px-2.5 text-center border-l border-cyan-200 bg-cyan-50 text-cyan-900">1km</th>
+                <th class="py-1.5 px-2 text-center border-l border-amber-200 bg-amber-50 text-amber-900">1km</th>
+                <th class="py-1.5 px-2 text-center bg-amber-50 text-amber-900">400m</th>
+                <th class="py-1.5 px-2 text-center border-l border-rose-200 bg-rose-50 text-rose-900">1000m</th>
+                <th class="py-1.5 px-2 text-center bg-rose-50 text-rose-900 mid-lap-col">800m</th>
+                <th class="py-1.5 px-2 text-center bg-rose-50 text-rose-900">400m</th>
+                <th class="py-1.5 px-2 text-center border-l border-purple-200 bg-purple-50 text-purple-900 mid-lap-col">600m</th>
+                <th class="py-1.5 px-2 text-center bg-purple-50 text-purple-900" id="subThR400">400m</th>
+                <th class="py-1.5 px-2 text-center bg-purple-50 text-purple-900 mid-lap-col">300m</th>
+                <th class="py-1.5 px-2 text-center bg-purple-50 text-purple-900">200m</th>
+                <th class="py-1.5 px-2 text-center border-l border-slate-200 bg-slate-50 no-print">全ラップ</th>
+              </tr>
+            </thead>
+            <tbody id="vdotTableBody" class="divide-y divide-slate-200 font-mono text-xs sm:text-sm">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="noResults" class="hidden py-12 text-center text-slate-400">
+          <svg class="w-12 h-12 mx-auto mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="text-sm" id="noResultsText">該当するタイムデータが見つかりませんでした。</p>
+        </div>
+      </div>
+
+      <!-- ゾーン別 実践トレーニングメニュー詳細セクション -->
+      <div class="mt-8 no-print">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-5 bg-indigo-600 rounded-full inline-block"></span>
+              各ゾーンの具体的トレーニングメニュー＆実践プロトコル
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">ダニエルズ・フォーミュラに基づく本数・レスト・週間配分の黄金比率</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800">E ペース</span>
+                <span class="text-[10px] text-slate-400">週走行の 70〜80%</span>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">有酸素土台・回復</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed mb-3">毛細血管を発達させ、故障を防ぎながら練習量を確保するすべての基本。</p>
+              <div class="space-y-2 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100 text-[11px] text-slate-700">
+                <div><strong>① 定常ジョグ:</strong> 40〜60分</div>
+                <div><strong>② ロング走 (LSD):</strong> 75〜120分</div>
+                <div><strong>③ 回復ジョグ:</strong> 20〜40分</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-400">休息: 連続日でもOK（疲労と相談）</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-100 text-cyan-800">M ペース</span>
+                <span class="text-[10px] text-slate-400">単発で週走行の 20%</span>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">マラソン持続力</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed mb-3">フルマラソンの本番ペース。糖を節約し脂質を使う代謝適応を促進。</p>
+              <div class="space-y-2 bg-cyan-50/50 p-2.5 rounded-xl border border-cyan-100 text-[11px] text-slate-700">
+                <div><strong>① Mペース走:</strong> 12〜20km</div>
+                <div><strong>② ビルドアップ:</strong> E走12km + 後半M走6〜8km</div>
+                <div><strong>③ 分割持続:</strong> 5000m × 2〜3本</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-400">休息: 持続走のためレストなし</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">T ペース</span>
+                <span class="text-[10px] text-slate-400">週走行の 10%以内</span>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">乳酸閾値 (LT) 向上</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed mb-3">乳酸の急蓄積を防ぐ「快適なキツさ」。15〜20分間走に最適。</p>
+              <div class="space-y-2 bg-amber-50/50 p-2.5 rounded-xl border border-amber-100 text-[11px] text-slate-700">
+                <div><strong>① テンポ走:</strong> 20〜30分連続維持</div>
+                <div><strong>② 1000m × 4〜6本:</strong> レスト <strong>60秒</strong></div>
+                <div><strong>③ 400m × 15〜20本:</strong> レスト <strong>30〜45秒</strong></div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-400">休息: 疾走時間の 1/5（5:1）</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-800">I ペース</span>
+                <span class="text-[10px] text-slate-400">週走行の 8% / 10km迄</span>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">最大酸素摂取量 (VO2max)</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed mb-3">心肺機能を極限まで引き上げる。1本の疾走は3〜5分が最も刺激的。</p>
+              <div class="space-y-2 bg-rose-50/50 p-2.5 rounded-xl border border-rose-100 text-[11px] text-slate-700">
+                <div><strong>① 1000m × 4〜5本:</strong> レスト 2分半〜3分</div>
+                <div><strong>② 800m × 5〜6本:</strong> レスト 約2分</div>
+                <div><strong>③ 3〜5分間走:</strong> レスト同等</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-400">休息: 疾走と同時間の軽快なジョグ</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">R ペース</span>
+                <span class="text-[10px] text-slate-400">週走行の 5% / 8km迄</span>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">エコノミー・疾走技術</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed mb-3">速い動きをリラックスして再現。1本2分以内（200〜600m）で実施。</p>
+              <div class="space-y-2 bg-purple-50/50 p-2.5 rounded-xl border border-purple-100 text-[11px] text-slate-700">
+                <div><strong>① 200m × 8〜10本:</strong> レスト 200m歩</div>
+                <div><strong>② 400m × 4〜6本:</strong> レスト 400m歩</div>
+                <div><strong>③ 1〜2分間走:</strong> 完全回復</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-400">休息: 疾走の2〜3倍（完全回復）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フィードバック用トースト通知（alert不使用） -->
+  <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700 no-print"></div>
+
+  <!-- 班別メニュー＆拡大印刷シートモーダル -->
+  <div id="groupSheetModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between border-b border-slate-200 pb-3 mb-4 gap-2 no-print">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span>📋</span> 部活指導用・班別設定タイム一覧＆練習メニューシート（A〜H班対応）
+          </h2>
+          <p class="text-xs text-slate-500">VDOTタブで割り当てた各班の設定タイムと、10分間走／20分間走の目標到達距離を一覧印刷できます。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnCopyGroupSheetText" class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-sm">
+            📱 LINE・連絡網用テキストをコピー
+          </button>
+          <button id="btnDownloadGroupSheetHtml" class="inline-flex items-center gap-1.5 px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition shadow-sm">
+            💾 印刷用HTML保存
+          </button>
+          <button id="btnPrintGroupSheet" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition shadow-sm">
+            印刷 / プレビュー
+          </button>
+          <button id="btnCloseGroupSheetModal" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="groupSheetFeedback" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"></div>
+
+      <div class="hidden print-only mb-3 border-b-2 border-slate-800 pb-2">
+        <h1 class="text-base font-bold text-slate-900">陸上競技部 中長距離ブロック 班別設定タイム＆練習メニュー表</h1>
+      </div>
+
+      <div class="mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center gap-1.5 no-print">
+          <span class="text-[11px] font-bold text-slate-500 mr-1">⚡ 定型メニュー自動入力:</span>
+          <button type="button" data-preset-menu="Tペース 20分間走 + 流し100m×4本" class="px-2 py-1 text-[11px] bg-white hover:bg-amber-50 text-amber-800 border border-amber-200 rounded-md font-medium transition">T: 20分間走</button>
+          <button type="button" data-preset-menu="Tペース 10分間走×2本 (r=3分ジョグ)" class="px-2 py-1 text-[11px] bg-white hover:bg-amber-50 text-amber-800 border border-amber-200 rounded-md font-medium transition">T: 10分間走×2</button>
+          <button type="button" data-preset-menu="Iペース 3分間走×5本 (r=2分ジョグ)" class="px-2 py-1 text-[11px] bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-md font-medium transition">I: 3分間走×5</button>
+          <button type="button" data-preset-menu="Iペース 1000m×5本 (r=200mジョグ/約2分)" class="px-2 py-1 text-[11px] bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-md font-medium transition">I: 1000m×5</button>
+          <button type="button" data-preset-menu="Rペース 400m×5本 (r=400mウォーク/約3分)" class="px-2 py-1 text-[11px] bg-white hover:bg-purple-50 text-purple-700 border border-purple-200 rounded-md font-medium transition">R: 400m×5</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">📅 日付・練習メニュー名</label>
+            <input type="text" id="sheetTitleInput" placeholder="例: ポイント練習（20分間走 / 1000m×5）" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">📢 全体指示・レスト設定・注意事項</label>
+            <input type="text" id="sheetNoteInput" placeholder="例: 前半突っ込みすぎず、1kmごとの通過ラップを確認してイーブンペースで走ること。" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
+          </div>
+        </div>
+      </div>
+
+      <div id="groupSheetContent" class="space-y-4">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 行クリック時の全距離詳細ラップモーダル -->
+  <div id="rowDetailModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <h2 id="detailModalTitle" class="text-base font-bold text-slate-900">詳細ラップタイム＆選手指標</h2>
+          <p id="detailModalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="btnCloseRowDetailModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="rowDetailBody" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- I・Rが遅く感じる理由モーダル -->
+  <div id="paceGapModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span class="text-amber-500">💡</span> なぜIペースやRペースが遅く感じるのか？
+        </h2>
+        <button id="btnClosePaceGapModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-4 leading-relaxed">
+        <div class="bg-indigo-50 border border-indigo-200 p-3.5 rounded-xl text-indigo-950">
+          <strong>結論: 計算式は合っています。</strong><br>
+          違和感の最大の原因は、<strong>「日本の部活でのインターバル＝極限まで追い込む」という経験則</strong>と、<strong>「ダニエルズ理論＝余力を残して有酸素・フォームを刺激する」という目的の違い</strong>にあります。
+        </div>
+        <div class="space-y-3">
+          <div class="border-l-4 border-amber-500 pl-3">
+            <h4 class="font-bold text-slate-900 text-xs">① Iペース（インターバル）が遅く感じる理由</h4>
+            <p class="mt-1">ダニエルズ理論のIペースは<strong>「約5000mのレースペース（VO₂max到達速度）」</strong>です。VO₂maxに達していれば十分であり、それ以上速く走っても無駄に乳酸が溜まるだけでトレーニング効果は上がらないとされます。</p>
+          </div>
+          <div class="border-l-4 border-purple-500 pl-3">
+            <h4 class="font-bold text-slate-900 text-xs">② Rペース（レペティション）が遅く感じる理由</h4>
+            <p class="mt-1">Rペースは「全力スプリント」ではなく、およそ<strong>「1500m〜1マイルのレースペース」</strong>です。速いペースでも力まず綺麗なフォームで走る技術を養うため、完全回復（疾走時間の2〜3倍）をとります。</p>
+          </div>
+          <div class="border-l-4 border-rose-500 pl-3">
+            <h4 class="font-bold text-slate-900 text-xs">③ 800m・1500m選手の無酸素能力</h4>
+            <p class="mt-1">スピード型の選手はVDOTタブ上の<strong>「中高生・中距離スピード型」モード</strong>に切り替えることで、トラック実戦に即した設定を参照できます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-right">
+        <button id="btnClosePaceGapModal2" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 transition">理解した</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 計算式・理論解説モーダル -->
+  <div id="theoryModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span>📐</span> 時間走ペース換算式 ＆ VDOT算出式
+        </h2>
+        <button id="btnCloseModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-4 leading-relaxed">
+        <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 font-mono text-[11px] text-emerald-950 space-y-1.5">
+          <div class="font-bold text-emerald-800">■ 時間走 距離・ペース換算式（1m単位四捨五入）</div>
+          <div>到達距離(m) = 四捨五入( 1000 × (走時間[秒] ÷ 1kmペース[秒]) )</div>
+          <div>平均1kmペース(秒) = 走時間[秒] × (1000 ÷ 到達距離[m])</div>
+          <div>トラック周回数 = 切捨て( 到達距離 ÷ 1周距離 ) 周 ＋ (到達距離 mod 1周距離) m</div>
+        </div>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-800 space-y-2">
+          <div class="font-bold text-indigo-700">■ Daniels &amp; Gilbert VDOT算出式</div>
+          <div>VO₂ = -4.60 + 0.182258 × v + 0.000104 × v² （v: m/min）</div>
+          <div>%VO₂max = 0.8 + 0.1894393 × e^(-0.012778 × t) + 0.2989558 × e^(-0.1932605 × t)</div>
+          <div>VDOT = VO₂ / %VO₂max</div>
+        </div>
+      </div>
+      <div class="mt-6 text-right">
+        <button id="btnCloseModal2" class="px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-semibold hover:bg-slate-700 transition">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中高生練習ガイドモーダル -->
+  <div id="workoutModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span>🏫</span> 中高生・部活動向け 時間走＆トレーニング期分けガイド
+        </h2>
+        <button id="btnCloseWorkoutModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-4 leading-relaxed">
+        <div class="bg-indigo-50/70 border border-indigo-200 p-3.5 rounded-xl text-indigo-950">
+          <h4 class="font-bold text-xs mb-1">⏱️ 時間走（3分間走・10分間走・20分間走）を部活指導で使うメリット</h4>
+          <p class="text-[11px]">走力差のある大所帯の部活動でも、全員が「同じ時刻にスタートし、同じ時刻に終了」できます。本アプリの<strong>1〜10分間走表（Iペース・VO₂max刺激や3〜5分間走に最適）</strong>と<strong>10〜25分間走表（Tペース・閾値テンポ走やE〜Mジョグ管理に最適）</strong>をグラウンドに掲示しておくと、生徒自身が終了地点の距離から自分の平均ペースを即座に振り返れます。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-emerald-50/70 border border-emerald-200 p-3.5 rounded-xl">
+            <h4 class="font-bold text-emerald-950 text-xs mb-1">① 基礎構築期（冬季：12月〜2月）</h4>
+            <p class="text-[11px] text-emerald-900">Eジョグ＋20分間テンポ走（Tペース）＋短い流しで有酸素の器を広げます。</p>
+          </div>
+          <div class="bg-rose-50/70 border border-rose-200 p-3.5 rounded-xl">
+            <h4 class="font-bold text-rose-950 text-xs mb-1">② 移行・強化期（春季：3月〜4月）</h4>
+            <p class="text-[11px] text-rose-900">3〜4分間走（Iペース）や1000m×3〜5本で最大酸素摂取量を引き上げます。</p>
+          </div>
+          <div class="bg-purple-50/70 border border-purple-200 p-3.5 rounded-xl">
+            <h4 class="font-bold text-purple-950 text-xs mb-1">③ 試合期（5月〜8月）</h4>
+            <p class="text-[11px] text-purple-900">疲労抜きを優先しつつ、Rペース（200〜400m）でレーススピードの余裕度を高めます。</p>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200 p-3.5 rounded-xl">
+            <h4 class="font-bold text-amber-950 text-xs mb-1">④ 駅伝期（秋季：9月〜11月）</h4>
+            <p class="text-[11px] text-amber-900">15〜25分間走（T〜Mペース）や1000m×5本で駅伝区間距離の持続力を完成させます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-right">
+        <button id="btnCloseWorkoutModal2" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 transition">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400 no-print">
+    <p>Time-Trial Pace Converter &amp; Jack Daniels' VDOT Reference &bull; Junior High &amp; High School Track Coaching Edition</p>
+  </footer>
+
+  <script>
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('globalToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    /* =========================================================
+       共通フォーマット・計算関数
+    ========================================================= */
+    function formatPaceMMSS(totalSec) {
+      if (!totalSec || totalSec <= 0 || !isFinite(totalSec)) return '--';
+      const rounded = Math.round(totalSec);
+      const m = Math.floor(rounded / 60);
+      const s = rounded % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function formatDistanceMeters(meters) {
+      return Math.round(meters).toLocaleString('ja-JP');
+    }
+
+    function formatTrackLaps(meters, lapLen) {
+      if (!lapLen || lapLen <= 0) return '';
+      const rounded = Math.round(meters);
+      const laps = Math.floor(rounded / lapLen);
+      const rem = rounded % lapLen;
+      return rem === 0 ? `${laps}周` : `${laps}周+${rem}m`;
+    }
+
+    function getPaceBandBadgeClass(paceSec, isShortTab = false) {
+      if (isShortTab) {
+        if (paceSec <= 170) return 'bg-rose-50/70 text-rose-800';
+        if (paceSec <= 200) return 'bg-amber-50/70 text-amber-900';
+        if (paceSec <= 230) return 'bg-cyan-50/70 text-cyan-900';
+        return 'bg-emerald-50/70 text-emerald-900';
+      } else {
+        if (paceSec < 180 || paceSec > 300) return 'text-slate-300';
+        if (paceSec <= 209) return 'bg-rose-50/80 text-rose-800 font-semibold';
+        if (paceSec <= 239) return 'bg-amber-50/80 text-amber-900 font-semibold';
+        if (paceSec <= 269) return 'bg-cyan-50/80 text-cyan-900 font-semibold';
+        return 'bg-emerald-50/80 text-emerald-900 font-semibold';
+      }
+    }
+
+    /* =========================================================
+       VDOT計算ロジック（参考コード完全準拠）
+    ========================================================= */
+    function calculateVO2(velocityMPerMin) {
+      return -4.60 + (0.182258 * velocityMPerMin) + (0.000104 * Math.pow(velocityMPerMin, 2));
+    }
+
+    function calculateFractionOfVO2Max(timeInMinutes) {
+      return 0.8 +
+        (0.1894393 * Math.exp(-0.012778 * timeInMinutes)) +
+        (0.2989558 * Math.exp(-0.1932605 * timeInMinutes));
+    }
+
+    function calculateVDOT(distanceMeters, totalSeconds) {
+      const timeInMinutes = totalSeconds / 60.0;
+      const velocity = distanceMeters / timeInMinutes;
+      const vo2 = calculateVO2(velocity);
+      const frac = calculateFractionOfVO2Max(timeInMinutes);
+      return vo2 / frac;
+    }
+
+    function getVelocityFromVO2(vo2) {
+      const a = 0.000104;
+      const b = 0.182258;
+      const c = -(vo2 + 4.60);
+      const discriminant = Math.pow(b, 2) - (4 * a * c);
+      if (discriminant < 0) return 0;
+      return (-b + Math.sqrt(discriminant)) / (2 * a);
+    }
+
+    function solveRaceTimeSeconds(vdot, distanceMeters) {
+      let low = 30.0;
+      let high = 36000.0;
+      for (let i = 0; i < 40; i++) {
+        const mid = (low + high) / 2;
+        const estVdot = calculateVDOT(distanceMeters, mid);
+        if (estVdot > vdot) low = mid;
+        else high = mid;
+      }
+      return (low + high) / 2;
+    }
+
+    /* =========================================================
+       アプリ全体状態
+    ========================================================= */
+    let activeMainTab = 'run1to10'; // 'run1to10' | 'run10to25' | 'vdot'
+    let trackLapLength = 0;         // 0, 200, 250, 300, 400
+    let run10to25Axis = 'pace';     // 'pace' | 'distance'
+    let distStepMeters = 200;       // 200, 250, 400, 500
+    let showOutOfRangePaces = false;
+
+    // 時間走タブ用の班ハイライト＆ピン留め（キー: paceSec または distMeters）
+    const ALL_GROUP_KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    let maxGroupCount = 4;
+    let tr1to10Groups = { A: null, B: null, C: null, D: null, E: null, F: null, G: null, H: null };
+    let tr10to25PaceGroups = { A: null, B: null, C: null, D: null, E: null, F: null, G: null, H: null };
+    let tr1to10Pinned = new Set();
+    let tr10to25Pinned = new Set();
+    let highlightedCalcPace = null; // 逆算で光らせるペース(秒)
+    let onlyShowTrGroupedRows = false; // 時間走タブ：選択した班のみ抽出
+    let isMobileViewMode = false;      // スマホ最適化表示モード
+    let mobileShowGroupCol = false;    // スマホ表示時に班割当列を出すか
+    let run1to10ColFilter = 'all';     // 'all' | '1-5' | '6-10'
+    let run10to25ColFilter = 'all';    // 'all' | '10-15' | '16-20' | '21-25' | '5step'
+
+    // VDOTタブ用状態
+    let useTrackSecondsFor400 = true;
+    let showMidDistanceLaps = true;
+    let onlyShowGroupedRows = false;
+    let currentProfileMode = 'standard';
+    let currentDistance = 800;
+    let weatherPenaltySecPerKm = 0;
+    let customRows = [];
+    let pinnedRowIds = new Set();
+    let assignedGroups = { A: null, B: null, C: null, D: null, E: null, F: null, G: null, H: null };
+    let groupNotes = {
+      A: "A班（主力・上位層）",
+      B: "B班（中堅・A準拠層）",
+      C: "C班（標準・基礎強化層）",
+      D: "D班（1年・育成層）",
+      E: "E班（女子上位・中学主力）",
+      F: "F班（女子中堅・中学標準）",
+      G: "G班（基礎づくり・新入部員）",
+      H: "H班（リカバリー・別メニュー調整）"
+    };
+
+    const STORAGE_KEY = 'vdot_timerun_unified_state_v1';
+
+    function getActiveGroupKeys() {
+      return ALL_GROUP_KEYS.slice(0, maxGroupCount);
+    }
+
+    function formatMinutesSeconds(seconds, includeTenths = false, isShortTrackLap = false) {
+      if (!seconds || seconds <= 0 || !isFinite(seconds)) return "--";
+      if (includeTenths) {
+        const roundedTenths = Math.round(seconds * 10);
+        const wholeSecs = Math.floor(roundedTenths / 10);
+        const tenths = roundedTenths % 10;
+        if ((isShortTrackLap && useTrackSecondsFor400 && wholeSecs < 100) || wholeSecs < 60) {
+          return `${wholeSecs}.${tenths}"`;
+        }
+        const mins = Math.floor(wholeSecs / 60);
+        const remSecs = wholeSecs % 60;
+        return `${mins}:${remSecs < 10 ? '0' : ''}${remSecs}.${tenths}`;
+      } else {
+        const roundedSecs = Math.round(seconds);
+        if ((isShortTrackLap && useTrackSecondsFor400 && roundedSecs < 100) || roundedSecs < 60) {
+          return `${roundedSecs}"`;
+        }
+        const mins = Math.floor(roundedSecs / 60);
+        const remSecs = roundedSecs % 60;
+        return `${mins}:${remSecs < 10 ? '0' : ''}${remSecs}`;
+      }
+    }
+
+    function formatTimeCol(totalSeconds) {
+      const hasFraction = Math.abs(totalSeconds - Math.round(totalSeconds)) >= 0.05;
+      if (hasFraction) {
+        const roundedTenths = Math.round(totalSeconds * 10);
+        const wholeSecs = Math.floor(roundedTenths / 10);
+        const tenths = roundedTenths % 10;
+        const mins = Math.floor(wholeSecs / 60);
+        const secs = wholeSecs % 60;
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}.${tenths}`;
+      }
+      const rounded = Math.round(totalSeconds);
+      const mins = Math.floor(rounded / 60);
+      const secs = rounded % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function getStudentMilestoneBadge(distance, sec) {
+      if (distance === 800) {
+        if (sec <= 113) return { text: "高校全国トップ", color: "bg-rose-100 text-rose-800 border-rose-300" };
+        if (sec <= 116) return { text: "高校IH・県優勝級", color: "bg-amber-100 text-amber-800 border-amber-300" };
+        if (sec <= 120.5) return { text: "全中標準(2:00.5)/高校県上位", color: "bg-indigo-100 text-indigo-800 border-indigo-300" };
+        if (sec <= 126) return { text: "中学県大会・高校支部突破", color: "bg-emerald-100 text-emerald-800 border-emerald-300" };
+        if (sec <= 136.5) return { text: "女子全中標準(2:16.5)/中学男子主力", color: "bg-purple-100 text-purple-800 border-purple-300" };
+        if (sec <= 150) return { text: "女子県大会・中学1年目標", color: "bg-cyan-100 text-cyan-800 border-cyan-300" };
+      } else if (distance === 1500) {
+        if (sec <= 230) return { text: "高校全国・IH入賞級", color: "bg-rose-100 text-rose-800 border-rose-300" };
+        if (sec <= 240) return { text: "高校県決勝(4分00秒壁)", color: "bg-amber-100 text-amber-800 border-amber-300" };
+        if (sec <= 248.5) return { text: "男子全中標準(4:08.5)", color: "bg-indigo-100 text-indigo-800 border-indigo-300" };
+        if (sec <= 260) return { text: "中学県大会・高校主力", color: "bg-emerald-100 text-emerald-800 border-emerald-300" };
+        if (sec <= 278) return { text: "女子全中標準(4:38.0)", color: "bg-purple-100 text-purple-800 border-purple-300" };
+        if (sec <= 300) return { text: "5分切り目標・女子県大会", color: "bg-cyan-100 text-cyan-800 border-cyan-300" };
+      } else if (distance === 3000) {
+        if (sec <= 505) return { text: "高校駅伝1区・全国級", color: "bg-rose-100 text-rose-800 border-rose-300" };
+        if (sec <= 537) return { text: "男子全中標準(8:57.0)", color: "bg-indigo-100 text-indigo-800 border-indigo-300" };
+        if (sec <= 560) return { text: "中学県大会・女子全国級", color: "bg-amber-100 text-amber-800 border-amber-300" };
+        if (sec <= 600) return { text: "10分切り目標・女子駅伝主力", color: "bg-emerald-100 text-emerald-800 border-emerald-300" };
+      } else if (distance === 5000) {
+        if (sec <= 860) return { text: "都大路エース級(14分20秒)", color: "bg-rose-100 text-rose-800 border-rose-300" };
+        if (sec <= 900) return { text: "高校15分切り目標", color: "bg-indigo-100 text-indigo-800 border-indigo-300" };
+        if (sec <= 960) return { text: "高校県駅伝主力(16分00秒)", color: "bg-amber-100 text-amber-800 border-amber-300" };
+        if (sec <= 1020) return { text: "高校17分切り・女子全国級", color: "bg-emerald-100 text-emerald-800 border-emerald-300" };
+      }
+      return null;
+    }
+
+    function getZonePaces(vdot, mode = 'standard') {
+      const vEasyFast = getVelocityFromVO2(vdot * 0.71);
+      const vEasySlow = getVelocityFromVO2(vdot * 0.62);
+      const pEasyFast1k = (1000 / vEasyFast) * 60;
+      const pEasySlow1k = (1000 / vEasySlow) * 60;
+      const pEasy1k = (pEasyFast1k + pEasySlow1k) / 2;
+
+      const marathonTotalSec = solveRaceTimeSeconds(vdot, 42195);
+      const pM1k = marathonTotalSec / 42.195;
+
+      const tIntensity = mode === 'mid-distance' ? 0.89 : 0.88;
+      const vT = getVelocityFromVO2(vdot * tIntensity);
+      const pT1k = (1000 / vT) * 60;
+      const pT400 = (400 / vT) * 60;
+
+      const iIntensity = mode === 'mid-distance' ? 1.03 : 0.99;
+      const vI = getVelocityFromVO2(vdot * iIntensity);
+      const pI1000 = (1000 / vI) * 60;
+      const pI800 = (800 / vI) * 60;
+      const pI600 = (600 / vI) * 60;
+      const pI400 = (400 / vI) * 60;
+
+      const rIntensity = mode === 'mid-distance' ? 1.13 : 1.07;
+      const vR = getVelocityFromVO2(vdot * rIntensity);
+      const pR600 = (600 / vR) * 60;
+      const pR400 = (400 / vR) * 60;
+      const pR300 = (300 / vR) * 60;
+      const pR200 = (200 / vR) * 60;
+
+      const pen1k = weatherPenaltySecPerKm || 0;
+      return {
+        vdot: Math.round(vdot * 10) / 10,
+        pEasy1k: pEasy1k + pen1k,
+        pEasyFast1k: pEasyFast1k + pen1k,
+        pEasySlow1k: pEasySlow1k + pen1k,
+        pM1k: pM1k + pen1k,
+        pT1k: pT1k + pen1k,
+        pT400: pT400 + pen1k * 0.4,
+        pI1000: pI1000 + pen1k,
+        pI800: pI800 + pen1k * 0.8,
+        pI600: pI600 + pen1k * 0.6,
+        pI400: pI400 + pen1k * 0.4,
+        pR600, pR400, pR300, pR200
+      };
+    }
+
+    const datasetConfigs = {
+      800: { distance: 800, start: 110, end: 190, step: 2 },
+      1500: { distance: 1500, start: 225, end: 360, step: 5 },
+      3000: { distance: 3000, start: 480, end: 720, step: 5 },
+      5000: { distance: 5000, start: 840, end: 1200, step: 5 }
+    };
+
+    function generateDataset(distKey, mode) {
+      const cfg = datasetConfigs[distKey];
+      if (!cfg) return [];
+      const rows = [];
+      for (let sec = cfg.start; sec <= cfg.end; sec += cfg.step) {
+        const vdot = calculateVDOT(cfg.distance, sec);
+        const zones = getZonePaces(vdot, mode);
+        const badge = getStudentMilestoneBadge(cfg.distance, sec);
+        rows.push({
+          rowId: `${cfg.distance}_${sec}`,
+          distance: cfg.distance,
+          raceTimeSec: sec,
+          timeStr: formatTimeCol(sec),
+          badge,
+          ...zones
+        });
+      }
+      return rows;
+    }
+
+    let allData = { standard: {}, 'mid-distance': {} };
+    function regenerateAllDatasets() {
+      allData = {
+        standard: {
+          800: generateDataset(800, 'standard'),
+          1500: generateDataset(1500, 'standard'),
+          3000: generateDataset(3000, 'standard'),
+          5000: generateDataset(5000, 'standard')
+        },
+        'mid-distance': {
+          800: generateDataset(800, 'mid-distance'),
+          1500: generateDataset(1500, 'mid-distance'),
+          3000: generateDataset(3000, 'mid-distance'),
+          5000: generateDataset(5000, 'mid-distance')
+        }
+      };
+    }
+    regenerateAllDatasets();
+
+    function findRowAcrossAllData(rowId, mode) {
+      if (!rowId) return null;
+      for (const dist of [800, 1500, 3000, 5000]) {
+        const found = allData[mode][dist].find(r => r.rowId === rowId);
+        if (found) return found;
+      }
+      return customRows.find(r => r.rowId === rowId) || null;
+    }
+
+    /* =========================================================
+       永続化（try/catchラップ）
+    ========================================================= */
+    function saveAppState() {
+      try {
+        const assignedGroupRowIds = {};
+        ALL_GROUP_KEYS.forEach(g => {
+          assignedGroupRowIds[g] = assignedGroups[g]?.rowId || null;
+        });
+        const state = {
+          maxGroupCount,
+          trackLapLength,
+          isMobileViewMode,
+          run10to25Axis,
+          distStepMeters,
+          showOutOfRangePaces,
+          weatherPenaltySecPerKm,
+          tr1to10Groups,
+          tr10to25PaceGroups,
+          assignedGroupRowIds,
+          groupNotes,
+          sheetTitle: document.getElementById('sheetTitleInput')?.value || '',
+          sheetNote: document.getElementById('sheetNoteInput')?.value || '',
+          customRowsData: customRows.map(r => ({
+            rowId: r.rowId,
+            distance: r.distance,
+            raceTimeSec: r.raceTimeSec
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+
+        if ([4, 6, 8].includes(Number(state.maxGroupCount))) {
+          maxGroupCount = Number(state.maxGroupCount);
+        }
+        if ([0, 200, 250, 300, 400].includes(Number(state.trackLapLength))) {
+          trackLapLength = Number(state.trackLapLength);
+        }
+        if (state.run10to25Axis === 'pace' || state.run10to25Axis === 'distance') {
+          run10to25Axis = state.run10to25Axis;
+        }
+        if ([200, 250, 400, 500].includes(Number(state.distStepMeters))) {
+          distStepMeters = Number(state.distStepMeters);
+        }
+        if (typeof state.showOutOfRangePaces === 'boolean') {
+          showOutOfRangePaces = state.showOutOfRangePaces;
+        }
+        if (typeof state.isMobileViewMode === 'boolean') {
+          isMobileViewMode = state.isMobileViewMode;
+        }
+        if (typeof state.weatherPenaltySecPerKm === 'number') {
+          weatherPenaltySecPerKm = state.weatherPenaltySecPerKm;
+          if (weatherPenaltySecPerKm > 0) regenerateAllDatasets();
+        }
+        if (state.tr1to10Groups) tr1to10Groups = { ...tr1to10Groups, ...state.tr1to10Groups };
+        if (state.tr10to25PaceGroups) tr10to25PaceGroups = { ...tr10to25PaceGroups, ...state.tr10to25PaceGroups };
+        if (state.groupNotes) groupNotes = { ...groupNotes, ...state.groupNotes };
+
+        if (Array.isArray(state.customRowsData)) {
+          customRows = state.customRowsData.map(item => {
+            const vdot = calculateVDOT(item.distance, item.raceTimeSec);
+            const zones = getZonePaces(vdot, currentProfileMode);
+            return {
+              rowId: item.rowId,
+              distance: item.distance,
+              raceTimeSec: item.raceTimeSec,
+              timeStr: `${item.distance}m @ ${formatTimeCol(item.raceTimeSec)}`,
+              badge: getStudentMilestoneBadge(item.distance, item.raceTimeSec),
+              isCustom: true,
+              ...zones
+            };
+          });
+        }
+        if (state.assignedGroupRowIds) {
+          ALL_GROUP_KEYS.forEach(g => {
+            const rId = state.assignedGroupRowIds[g];
+            if (rId) assignedGroups[g] = findRowAcrossAllData(rId, currentProfileMode);
+          });
+        }
+        const titleInput = document.getElementById('sheetTitleInput');
+        const noteInput = document.getElementById('sheetNoteInput');
+        if (titleInput && state.sheetTitle) titleInput.value = state.sheetTitle;
+        if (noteInput && state.sheetNote) noteInput.value = state.sheetNote;
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       時間走データ生成＆レンダリング
+    ========================================================= */
+    const PACES_1_TO_10 = [];
+    for (let s = 150; s <= 270; s += 10) PACES_1_TO_10.push(s); // 2:30(150s) 〜 4:30(270s)
+
+    const PACES_10_TO_25 = [];
+    for (let s = 180; s <= 300; s += 10) PACES_10_TO_25.push(s); // 3:00(180s) 〜 5:00(300s)
+
+    const MINS_1_TO_10 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const MINS_10_TO_25 = [];
+    for (let m = 10; m <= 25; m++) MINS_10_TO_25.push(m);
+
+    function renderTimeRunGroupSummaryBar() {
+      const bar = document.getElementById('trGroupSummaryBar');
+      if (!bar) return;
+      const activeKeys = getActiveGroupKeys();
+      const mapObj = activeMainTab === 'run1to10' ? tr1to10Groups : tr10to25PaceGroups;
+      const assigned = activeKeys.filter(g => mapObj[g] !== null);
+
+      if (assigned.length === 0 || (activeMainTab === 'run10to25' && run10to25Axis === 'distance')) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      const refMin = activeMainTab === 'run1to10' ? 10 : 20;
+      bar.innerHTML = `<span class="font-bold text-slate-600">📋 選択中の班ペース目安（${refMin}分間走換算）:</span>` +
+        assigned.map(g => {
+          const paceSec = mapObj[g];
+          const dist = Math.round((1000 * refMin * 60) / paceSec);
+          const lapText = trackLapLength > 0 ? ` (${formatTrackLaps(dist, trackLapLength)})` : '';
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 border border-indigo-200 font-mono">
+            <strong class="font-sans">${g}班</strong> ${formatPaceMMSS(paceSec)}/km → <strong>${formatDistanceMeters(dist)}m</strong>${lapText}
+          </span>`;
+        }).join('');
+    }
+
+    function getVisibleMins1to10() {
+      if (run1to10ColFilter === '1-5') return [1, 2, 3, 4, 5];
+      if (run1to10ColFilter === '6-10') return [6, 7, 8, 9, 10];
+      return MINS_1_TO_10;
+    }
+
+    function getVisibleMins10to25() {
+      if (run10to25ColFilter === '10-15') return [10, 11, 12, 13, 14, 15];
+      if (run10to25ColFilter === '16-20') return [16, 17, 18, 19, 20];
+      if (run10to25ColFilter === '21-25') return [21, 22, 23, 24, 25];
+      if (run10to25ColFilter === '5step') return [10, 15, 20, 25];
+      return MINS_10_TO_25;
+    }
+
+    function getSolidPaceBgClass(paceSec, isShortTab, isHighlighted, isCalcMatch) {
+      if (isHighlighted) return isShortTab ? 'bg-indigo-100 text-indigo-950' : 'bg-emerald-100 text-emerald-950';
+      if (isCalcMatch) return 'bg-amber-100 text-amber-950';
+      if (isShortTab) {
+        if (paceSec <= 170) return 'bg-rose-50 text-rose-800';
+        if (paceSec <= 200) return 'bg-amber-50 text-amber-900';
+        if (paceSec <= 230) return 'bg-cyan-50 text-cyan-900';
+        return 'bg-emerald-50 text-emerald-900';
+      } else {
+        if (paceSec <= 209) return 'bg-rose-50 text-rose-800';
+        if (paceSec <= 239) return 'bg-amber-50 text-amber-900';
+        if (paceSec <= 269) return 'bg-cyan-50 text-cyan-900';
+        return 'bg-emerald-50 text-emerald-900';
+      }
+    }
+
+    function renderRun1to10Table() {
+      const thead = document.getElementById('theadRun1to10');
+      const tbody = document.getElementById('tbodyRun1to10');
+      if (!thead || !tbody) return;
+
+      const visibleMins = getVisibleMins1to10();
+      thead.innerHTML = `
+        <tr class="bg-slate-800 text-white font-semibold border-b border-slate-700 select-none">
+          <th scope="col" class="sticky-col-group mobile-hide-col bg-slate-800 py-2.5 px-1.5 text-center w-24 min-w-[6rem] border-r border-slate-700 no-print">班割当</th>
+          <th scope="col" class="sticky-col-pace bg-slate-800 py-2.5 px-2 text-center w-28 min-w-[6.5rem] border-r border-slate-700">
+            1kmペース
+            <span class="block text-[10px] font-normal text-slate-300">(400mラップ)</span>
+          </th>
+          ${visibleMins.map(m => {
+            const bg = m === 10 ? 'bg-indigo-900' : (m === 5 ? 'bg-slate-700' : 'bg-slate-800');
+            return `<th scope="col" class="py-2.5 px-2 ${bg} border-l border-slate-700/60 whitespace-nowrap">${m}分</th>`;
+          }).join('')}
+        </tr>
+      `;
+
+      tbody.innerHTML = '';
+      const activeKeys = getActiveGroupKeys();
+      const groupedPaces = new Set(activeKeys.map(g => tr1to10Groups[g]).filter(Boolean));
+      const gridColsClass = activeKeys.length > 4 ? 'grid grid-cols-4 gap-0.5' : 'inline-flex items-center gap-0.5';
+      const btnSizeClass = activeKeys.length > 4 ? 'w-4 h-4 text-[9px]' : 'w-5 h-5 text-[10px]';
+
+      const filteredPaces = PACES_1_TO_10.filter(paceSec => {
+        if (!onlyShowTrGroupedRows) return true;
+        return groupedPaces.has(paceSec) || tr1to10Pinned.has(paceSec);
+      });
+
+      if (filteredPaces.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${visibleMins.length + 2}" class="py-8 px-4 text-center font-sans text-xs text-slate-500 bg-slate-50">
+              抽出対象の班が未選択です。左端の [A]〜[D] ボタンで班を割り当てるか、「選択した班のみ表に抽出」をOFFにしてください。
+            </td>
+          </tr>
+        `;
+        renderTimeRunGroupSummaryBar();
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      filteredPaces.forEach((paceSec, idx) => {
+        const tr = document.createElement('tr');
+        const isPinned = tr1to10Pinned.has(paceSec);
+        const matchedGroups = activeKeys.filter(g => tr1to10Groups[g] === paceSec);
+        const isHighlighted = isPinned || matchedGroups.length > 0;
+        const isCalcMatch = !isHighlighted && highlightedCalcPace !== null && Math.abs(highlightedCalcPace - paceSec) <= 5;
+
+        let rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+        if (isHighlighted) rowBg = 'bg-indigo-100';
+        else if (isCalcMatch) rowBg = 'bg-amber-100';
+
+        tr.className = `${rowBg} hover:bg-indigo-50 transition cursor-pointer`;
+        tr.addEventListener('click', () => {
+          if (tr1to10Pinned.has(paceSec)) tr1to10Pinned.delete(paceSec);
+          else tr1to10Pinned.add(paceSec);
+          renderRun1to10Table();
+        });
+
+        const groupBtnHtml = activeKeys.map(g => {
+          const isActive = tr1to10Groups[g] === paceSec;
+          const cls = isActive ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-100 text-slate-500 hover:bg-slate-200';
+          return `<button data-tr10-group="${g}" class="${btnSizeClass} rounded leading-none flex items-center justify-center ${cls} transition" title="${g}班に割当">${g}</button>`;
+        }).join('');
+
+        const lap400 = (paceSec * 0.4).toFixed(1);
+        const paceSolidBg = getSolidPaceBgClass(paceSec, true, isHighlighted, isCalcMatch);
+
+        const cellsHtml = visibleMins.map(min => {
+          const dist = Math.round((1000 * min * 60) / paceSec);
+          const lapStr = trackLapLength > 0
+            ? `<span class="block text-[10px] font-sans font-normal text-slate-500 leading-tight mt-0.5">${formatTrackLaps(dist, trackLapLength)}</span>`
+            : '';
+          const colHighlight = min === 10
+            ? 'bg-indigo-50/50 font-bold text-indigo-950 border-l border-indigo-200'
+            : (min === 5 ? 'bg-slate-100/60 font-semibold text-slate-900 border-l border-slate-200' : 'text-slate-800 border-l border-slate-100');
+          return `<td class="py-2 px-1.5 ${colHighlight} whitespace-nowrap">
+            <span>${formatDistanceMeters(dist)}<span class="text-[10px] font-sans text-slate-400 ml-0.5">m</span></span>${lapStr}
+          </td>`;
+        }).join('');
+
+        tr.innerHTML = `
+          <td class="sticky-col-group mobile-hide-col ${rowBg} py-1.5 px-1 text-center w-24 min-w-[6rem] border-r border-slate-200 no-print">
+            <div class="${gridColsClass} mx-auto w-fit">${groupBtnHtml}</div>
+          </td>
+          <td class="sticky-col-pace ${paceSolidBg} py-2 px-2 text-center font-bold w-28 min-w-[6.5rem] border-r border-slate-300 whitespace-nowrap shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
+            <div>${isPinned ? '📌 ' : ''}${matchedGroups.length ? `<span class="px-1 py-0.2 bg-indigo-600 text-white rounded text-[10px] mr-1 font-sans">${matchedGroups.join('/')}</span>` : ''}${formatPaceMMSS(paceSec)}<span class="text-[10px] font-normal opacity-75">/km</span></div>
+            <span class="block text-[10px] font-normal opacity-75">400m: ${lap400}"</span>
+          </td>
+          ${cellsHtml}
+        `;
+
+        tr.querySelectorAll('[data-tr10-group]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const g = btn.getAttribute('data-tr10-group');
+            tr1to10Groups[g] = tr1to10Groups[g] === paceSec ? null : paceSec;
+            saveAppState();
+            renderRun1to10Table();
+            renderTimeRunGroupSummaryBar();
+          });
+        });
+
+        fragment.appendChild(tr);
+      });
+
+      tbody.appendChild(fragment);
+      renderTimeRunGroupSummaryBar();
+    }
+
+    function renderRun10to25Table() {
+      const thead = document.getElementById('theadRun10to25');
+      const tbody = document.getElementById('tbodyRun10to25');
+      const distControls = document.getElementById('distAxisControls');
+      if (!thead || !tbody) return;
+
+      const visibleMins = getVisibleMins10to25();
+      const activeKeys = getActiveGroupKeys();
+      const groupedPaces = new Set(activeKeys.map(g => tr10to25PaceGroups[g]).filter(Boolean));
+      const gridColsClass = activeKeys.length > 4 ? 'grid grid-cols-4 gap-0.5' : 'inline-flex items-center gap-0.5';
+      const btnSizeClass = activeKeys.length > 4 ? 'w-4 h-4 text-[9px]' : 'w-5 h-5 text-[10px]';
+
+      if (run10to25Axis === 'pace') {
+        distControls?.classList.add('hidden');
+        distControls?.classList.remove('flex');
+
+        thead.innerHTML = `
+          <tr class="bg-slate-800 text-white font-semibold border-b border-slate-700 select-none">
+            <th scope="col" class="sticky-col-group mobile-hide-col bg-slate-800 py-2 px-1 text-center w-20 min-w-[5rem] border-r border-slate-700 no-print">班割当</th>
+            <th scope="col" class="sticky-col-pace-narrow bg-slate-800 py-2 px-2 text-center w-24 min-w-[6rem] border-r border-slate-700">
+              平均ペース
+              <span class="block text-[9px] font-normal text-slate-300">/1km (400m)</span>
+            </th>
+            ${visibleMins.map(m => {
+              const cls = (m === 10 || m === 15 || m === 20 || m === 25) ? 'bg-emerald-900' : 'bg-slate-800';
+              return `<th scope="col" class="py-2 px-1 ${cls} border-l border-slate-700/60 whitespace-nowrap">${m}分</th>`;
+            }).join('')}
+          </tr>
+        `;
+
+        tbody.innerHTML = '';
+        const filteredPaces = PACES_10_TO_25.filter(paceSec => {
+          if (!onlyShowTrGroupedRows) return true;
+          return groupedPaces.has(paceSec) || tr10to25Pinned.has(`p_${paceSec}`);
+        });
+
+        if (filteredPaces.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="${visibleMins.length + 2}" class="py-8 px-4 text-center font-sans text-xs text-slate-500 bg-slate-50">
+                抽出対象の班が未選択です。左端の [A]〜[D] ボタンで班を割り当てるか、「選択した班のみ表に抽出」をOFFにしてください。
+              </td>
+            </tr>
+          `;
+          renderTimeRunGroupSummaryBar();
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        filteredPaces.forEach((paceSec, idx) => {
+          const tr = document.createElement('tr');
+          const key = `p_${paceSec}`;
+          const isPinned = tr10to25Pinned.has(key);
+          const matchedGroups = activeKeys.filter(g => tr10to25PaceGroups[g] === paceSec);
+          const isHighlighted = isPinned || matchedGroups.length > 0;
+          const isCalcMatch = !isHighlighted && highlightedCalcPace !== null && Math.abs(highlightedCalcPace - paceSec) <= 5;
+
+          let rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+          if (isHighlighted) rowBg = 'bg-emerald-100';
+          else if (isCalcMatch) rowBg = 'bg-amber-100';
+
+          tr.className = `${rowBg} hover:bg-emerald-50 transition cursor-pointer`;
+          tr.addEventListener('click', () => {
+            if (tr10to25Pinned.has(key)) tr10to25Pinned.delete(key);
+            else tr10to25Pinned.add(key);
+            renderRun10to25Table();
+          });
+
+          const groupBtnHtml = activeKeys.map(g => {
+            const isActive = tr10to25PaceGroups[g] === paceSec;
+            const cls = isActive ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-slate-100 text-slate-500 hover:bg-slate-200';
+            return `<button data-tr25-group="${g}" class="${btnSizeClass} rounded leading-none flex items-center justify-center ${cls} transition" title="${g}班に割当">${g}</button>`;
+          }).join('');
+
+          const lap400 = (paceSec * 0.4).toFixed(1);
+          const paceSolidBg = getSolidPaceBgClass(paceSec, false, isHighlighted, isCalcMatch);
+
+          const cellsHtml = visibleMins.map(min => {
+            const dist = Math.round((1000 * min * 60) / paceSec);
+            const lapStr = trackLapLength > 0
+              ? `<span class="block text-[9px] font-sans font-normal text-slate-500 leading-tight">${formatTrackLaps(dist, trackLapLength)}</span>`
+              : '';
+            const isMilestoneMin = (min === 10 || min === 15 || min === 20 || min === 25);
+            const colCls = isMilestoneMin
+              ? 'bg-emerald-50/50 font-bold text-slate-900 border-l border-emerald-200'
+              : 'text-slate-700 border-l border-slate-100';
+            return `<td class="py-1.5 px-1 ${colCls} whitespace-nowrap">${formatDistanceMeters(dist)}${lapStr}</td>`;
+          }).join('');
+
+          tr.innerHTML = `
+            <td class="sticky-col-group mobile-hide-col ${rowBg} py-1.5 px-1 text-center w-20 min-w-[5rem] border-r border-slate-200 no-print">
+              <div class="${gridColsClass} mx-auto w-fit">${groupBtnHtml}</div>
+            </td>
+            <td class="sticky-col-pace-narrow ${paceSolidBg} py-1.5 px-1.5 text-center font-bold w-24 min-w-[6rem] border-r border-slate-300 whitespace-nowrap shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
+              <div>${isPinned ? '📌 ' : ''}${matchedGroups.length ? `<span class="px-1 py-0.2 bg-emerald-600 text-white rounded text-[9px] mr-0.5 font-sans">${matchedGroups.join('/')}</span>` : ''}${formatPaceMMSS(paceSec)}</div>
+              <span class="block text-[9px] font-normal opacity-75">400m:${lap400}"</span>
+            </td>
+            ${cellsHtml}
+          `;
+
+          tr.querySelectorAll('[data-tr25-group]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const g = btn.getAttribute('data-tr25-group');
+              tr10to25PaceGroups[g] = tr10to25PaceGroups[g] === paceSec ? null : paceSec;
+              saveAppState();
+              renderRun10to25Table();
+              renderTimeRunGroupSummaryBar();
+            });
+          });
+
+          fragment.appendChild(tr);
+        });
+        tbody.appendChild(fragment);
+      } else {
+        // 距離基準（進んだ距離 × 10〜25分 → 平均ペース）
+        distControls?.classList.remove('hidden');
+        distControls?.classList.add('flex');
+
+        thead.innerHTML = `
+          <tr class="bg-slate-800 text-white font-semibold border-b border-slate-700 select-none">
+            <th scope="col" class="sticky-col-left0 bg-slate-800 py-2 px-2 text-center w-24 min-w-[6rem] border-r border-slate-700">
+              到達距離 (m)
+              ${trackLapLength > 0 ? `<span class="block text-[9px] font-normal text-slate-300">(${trackLapLength}m周回)</span>` : ''}
+            </th>
+            ${visibleMins.map(m => {
+              const cls = (m === 10 || m === 15 || m === 20 || m === 25) ? 'bg-emerald-900' : 'bg-slate-800';
+              return `<th scope="col" class="py-2 px-1 ${cls} border-l border-slate-700/60 whitespace-nowrap">${m}分</th>`;
+            }).join('')}
+          </tr>
+        `;
+
+        tbody.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+        const startDist = 2000;
+        const endDist = 8400;
+        let renderedCount = 0;
+
+        for (let dist = startDist; dist <= endDist; dist += distStepMeters) {
+          const hasInRange = visibleMins.some(min => {
+            const p = (min * 60 * 1000) / dist;
+            return p >= 180 && p <= 300;
+          });
+          if (!hasInRange && !showOutOfRangePaces) continue;
+
+          const key = `d_${dist}`;
+          const isPinned = tr10to25Pinned.has(key);
+          if (onlyShowTrGroupedRows && !isPinned) continue;
+
+          const tr = document.createElement('tr');
+          tr.className = `${isPinned ? 'bg-indigo-100' : 'bg-white'} hover:bg-slate-50 transition cursor-pointer`;
+          tr.addEventListener('click', () => {
+            if (tr10to25Pinned.has(key)) tr10to25Pinned.delete(key);
+            else tr10to25Pinned.add(key);
+            renderRun10to25Table();
+          });
+
+          const lapSub = trackLapLength > 0
+            ? `<span class="block text-[9px] font-sans font-normal text-slate-500">${formatTrackLaps(dist, trackLapLength)}</span>`
+            : '';
+
+          const cellsHtml = visibleMins.map(min => {
+            const paceSec = (min * 60 * 1000) / dist;
+            const inRange = paceSec >= 180 && paceSec <= 300;
+            if (!inRange) {
+              return `<td class="py-1.5 px-1 border-l border-slate-100 text-slate-300 whitespace-nowrap">${showOutOfRangePaces ? formatPaceMMSS(paceSec) : '—'}</td>`;
+            }
+            const bandCls = getPaceBandBadgeClass(paceSec, false);
+            return `<td class="py-1.5 px-1 border-l border-slate-200/70 ${bandCls} whitespace-nowrap">${formatPaceMMSS(paceSec)}</td>`;
+          }).join('');
+
+          const leftSolidBg = isPinned ? 'bg-indigo-100 text-indigo-950' : 'bg-slate-50 text-slate-900';
+          tr.innerHTML = `
+            <td class="sticky-col-left0 ${leftSolidBg} py-1.5 px-2 text-center font-bold border-r border-slate-300 whitespace-nowrap shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
+              <div>${isPinned ? '📌 ' : ''}${formatDistanceMeters(dist)}m</div>
+              ${lapSub}
+            </td>
+            ${cellsHtml}
+          `;
+          fragment.appendChild(tr);
+          renderedCount++;
+        }
+
+        if (renderedCount === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="${visibleMins.length + 1}" class="py-8 px-4 text-center font-sans text-xs text-slate-500 bg-slate-50">
+                距離基準モードで抽出表示する行がありません。気になる距離の行をクリックして📌ピン留めするか、「選択した班のみ表に抽出」をOFFにしてください。
+              </td>
+            </tr>
+          `;
+        } else {
+          tbody.appendChild(fragment);
+        }
+      }
+
+      renderTimeRunGroupSummaryBar();
+    }
+
+    /* =========================================================
+       即時逆算・目標計算ツール
+    ========================================================= */
+    function runReversePaceCalc(showHighlightToast = false) {
+      const min = parseInt(document.getElementById('calcDistMin')?.value, 10) || 0;
+      const sec = parseInt(document.getElementById('calcDistSec')?.value, 10) || 0;
+      const dist = parseFloat(document.getElementById('calcDistMeters')?.value) || 0;
+      const resEl = document.getElementById('reversePaceResult');
+      if (!resEl) return;
+
+      const totalSec = min * 60 + sec;
+      if (totalSec <= 0 || dist <= 0) {
+        resEl.innerHTML = '<span class="text-rose-600 font-semibold">※ 時間と距離を正の数値で入力してください。</span>';
+        return;
+      }
+
+      const paceSecPerKm = (totalSec * 1000) / dist;
+      const lap400 = (paceSecPerKm * 0.4).toFixed(1);
+      const kmh = ((dist / 1000) / (totalSec / 3600)).toFixed(2);
+      const lapInfo = trackLapLength > 0 ? `<span class="text-slate-500">(${formatTrackLaps(dist, trackLapLength)})</span>` : '';
+
+      resEl.innerHTML = `
+        <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-mono font-bold text-sm">平均 ${formatPaceMMSS(paceSecPerKm)} /km</span>
+        <span class="font-mono text-slate-700">400m: <strong>${lap400}"</strong></span>
+        <span class="font-mono text-slate-600">時速: <strong>${kmh} km/h</strong></span>
+        ${lapInfo}
+      `;
+
+      highlightedCalcPace = Math.round(paceSecPerKm / 10) * 10;
+      renderRun1to10Table();
+      renderRun10to25Table();
+      if (showHighlightToast) {
+        showToast(`平均 ${formatPaceMMSS(paceSecPerKm)}/km（最も近い ${formatPaceMMSS(highlightedCalcPace)}/km 行をハイライトしました）`);
+      }
+    }
+
+    function runTargetDistCalc(showHighlightToast = false) {
+      const pMin = parseInt(document.getElementById('calcPaceMin')?.value, 10) || 0;
+      const pSec = parseInt(document.getElementById('calcPaceSec')?.value, 10) || 0;
+      const tMin = parseFloat(document.getElementById('calcPaceTimeMin')?.value) || 0;
+      const resEl = document.getElementById('targetDistResult');
+      if (!resEl) return;
+
+      const paceSec = pMin * 60 + pSec;
+      if (paceSec <= 0 || tMin <= 0) {
+        resEl.innerHTML = '<span class="text-rose-600 font-semibold">※ ペースと時間を正しく入力してください。</span>';
+        return;
+      }
+
+      const targetDist = Math.round((1000 * tMin * 60) / paceSec);
+      const lap400 = (paceSec * 0.4).toFixed(1);
+      const lap200Str = formatTrackLaps(targetDist, trackLapLength > 0 ? trackLapLength : 200);
+      const lapLabel = trackLapLength > 0 ? `${trackLapLength}mトラック` : '200mトラック換算';
+
+      resEl.innerHTML = `
+        <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-mono font-bold text-sm">目標 ${formatDistanceMeters(targetDist)} m</span>
+        <span class="font-mono text-slate-700">${lapLabel}: <strong>${lap200Str}</strong></span>
+        <span class="font-mono text-slate-500">400m: ${lap400}"</span>
+      `;
+
+      highlightedCalcPace = Math.round(paceSec / 10) * 10;
+      renderRun1to10Table();
+      renderRun10to25Table();
+      if (showHighlightToast) {
+        showToast(`${tMin}分間走の目標到達距離は ${formatDistanceMeters(targetDist)}m です`);
+      }
+    }
+
+    /* =========================================================
+       印刷・CSVエクスポート（アクティブタブ対応）
+    ========================================================= */
+    function updatePrintHeaderMeta() {
+      const titleEl = document.getElementById('printMainTitle');
+      const metaEl = document.getElementById('printMetaInfo');
+      if (!titleEl || !metaEl) return;
+
+      const lapLabel = trackLapLength > 0 ? ` | トラック周回併記: 1周${trackLapLength}m` : '';
+      if (activeMainTab === 'run1to10') {
+        titleEl.textContent = '1〜10分間走 ペース別到達距離（m）一覧表';
+        metaEl.textContent = `1km 2:30〜4:30（10秒刻み）× 1〜10分（1m単位四捨五入）${lapLabel}`;
+      } else if (activeMainTab === 'run10to25') {
+        if (run10to25Axis === 'pace') {
+          titleEl.textContent = '10〜25分間走 平均ペース別 到達距離（m）一覧表';
+          metaEl.textContent = `1km 3:00〜5:00（10秒刻み）× 10〜25分（1m単位四捨五入）${lapLabel}`;
+        } else {
+          titleEl.textContent = '10〜25分間走 到達距離別 平均ペース（/km）一覧表';
+          metaEl.textContent = `到達距離 ${distStepMeters}m刻み × 10〜25分（3:00〜5:00/km帯）${lapLabel}`;
+        }
+      } else {
+        const distLabel = currentDistance === 'custom' ? '任意タイム計算' : `${currentDistance}m`;
+        const modeLabel = currentProfileMode === 'standard' ? 'ダニエルズ標準' : '中高生・中距離スピード型';
+        const weatherLabel = weatherPenaltySecPerKm > 0 ? ` | 暑熱補正: +${weatherPenaltySecPerKm}秒/km` : '';
+        titleEl.textContent = 'VDOT 走力指標＆トレーニングペース目安表';
+        metaEl.textContent = `対象種目: ${distLabel} | モード: ${modeLabel}${weatherLabel}`;
+      }
+    }
+
+    function exportCurrentTabCsv() {
+      let csvRows = [];
+      let filename = 'pace_table.csv';
+
+      if (activeMainTab === 'run1to10') {
+        filename = '1to10min_Run_Pace_Distance_Table.csv';
+        const headers = ['1kmペース', '400mラップ', ...MINS_1_TO_10.map(m => `${m}分(m)`)];
+        csvRows.push(headers.join(','));
+        PACES_1_TO_10.forEach(paceSec => {
+          const cols = [
+            `"${formatPaceMMSS(paceSec)}"`,
+            `"${(paceSec * 0.4).toFixed(1)}"`,
+            ...MINS_1_TO_10.map(min => Math.round((1000 * min * 60) / paceSec))
+          ];
+          csvRows.push(cols.join(','));
+        });
+      } else if (activeMainTab === 'run10to25') {
+        if (run10to25Axis === 'pace') {
+          filename = '10to25min_Run_ByPace_Table.csv';
+          const headers = ['平均ペース(/km)', '400mラップ', ...MINS_10_TO_25.map(m => `${m}分(m)`)];
+          csvRows.push(headers.join(','));
+          PACES_10_TO_25.forEach(paceSec => {
+            const cols = [
+              `"${formatPaceMMSS(paceSec)}"`,
+              `"${(paceSec * 0.4).toFixed(1)}"`,
+              ...MINS_10_TO_25.map(min => Math.round((1000 * min * 60) / paceSec))
+            ];
+            csvRows.push(cols.join(','));
+          });
+        } else {
+          filename = `10to25min_Run_ByDistance_${distStepMeters}m_Table.csv`;
+          const headers = ['到達距離(m)', ...MINS_10_TO_25.map(m => `${m}分平均ペース`)];
+          csvRows.push(headers.join(','));
+          for (let dist = 2000; dist <= 8400; dist += distStepMeters) {
+            const hasInRange = MINS_10_TO_25.some(min => {
+              const p = (min * 60 * 1000) / dist;
+              return p >= 180 && p <= 300;
+            });
+            if (!hasInRange && !showOutOfRangePaces) continue;
+            const cols = [
+              dist,
+              ...MINS_10_TO_25.map(min => {
+                const p = (min * 60 * 1000) / dist;
+                return (p >= 180 && p <= 300) || showOutOfRangePaces ? `"${formatPaceMMSS(p)}"` : '""';
+              })
+            ];
+            csvRows.push(cols.join(','));
+          }
+        }
+      } else {
+        const data = currentDistance === 'custom' ? customRows : allData[currentProfileMode][currentDistance];
+        if (!data || data.length === 0) {
+          showToast('出力するVDOTデータがありません。');
+          return;
+        }
+        filename = `VDOT_Pace_Table_${currentDistance}m_${currentProfileMode}.csv`;
+        const headers = [
+          "班割当", "レースタイム", "中高生目安", "VDOT",
+          "Eペース上限(1km)", "Eペース下限(1km)", "Mペース(1km)",
+          "Tペース(1km)", "Tペース(400m)",
+          "Iペース(1000m)", "Iペース(800m)", "Iペース(400m)",
+          "Rペース(600m)", "Rペース(400m)", "Rペース(300m)", "Rペース(200m)"
+        ];
+        csvRows.push(headers.join(','));
+        const activeKeys = getActiveGroupKeys();
+        data.forEach(row => {
+          const matchedGroups = activeKeys.filter(g => assignedGroups[g]?.rowId === row.rowId).join('/');
+          csvRows.push([
+            `"${matchedGroups}"`, `"${row.timeStr}"`, `"${row.badge ? row.badge.text : ''}"`,
+            row.vdot.toFixed(1),
+            `"${formatMinutesSeconds(row.pEasyFast1k)}"`, `"${formatMinutesSeconds(row.pEasySlow1k)}"`,
+            `"${formatMinutesSeconds(row.pM1k)}"`,
+            `"${formatMinutesSeconds(row.pT1k)}"`, `"${formatMinutesSeconds(row.pT400, true, true)}"`,
+            `"${formatMinutesSeconds(row.pI1000)}"`, `"${formatMinutesSeconds(row.pI800, false, true)}"`, `"${formatMinutesSeconds(row.pI400, true, true)}"`,
+            `"${formatMinutesSeconds(row.pR600, true, true)}"`, `"${formatMinutesSeconds(row.pR400, true, true)}"`,
+            `"${formatMinutesSeconds(row.pR300, true, true)}"`, `"${formatMinutesSeconds(row.pR200, true, true)}"`
+          ].join(','));
+        });
+      }
+
+      const csvString = "\uFEFF" + csvRows.join("\r\n");
+      const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`CSVファイルを保存しました（${filename}）`);
+    }
+
+    function exportPrintableHtmlDocument(onlyGroupSheet = false, openInNewTab = false) {
+      updatePrintHeaderMeta();
+      const titleText = document.getElementById('printMainTitle')?.textContent || '印刷用シート';
+      const metaText = document.getElementById('printMetaInfo')?.textContent || '';
+
+      let bodyContent = '';
+      let downloadName = '印刷用シート.html';
+
+      if (onlyGroupSheet) {
+        const titleVal = escapeHtml(document.getElementById('sheetTitleInput')?.value || '陸上競技部 中長距離ブロック 班別設定タイム表');
+        const noteVal = escapeHtml(document.getElementById('sheetNoteInput')?.value || '');
+        const tableContent = document.getElementById('groupSheetContent')?.innerHTML || '';
+        downloadName = '班別メニュー表_印刷用.html';
+        bodyContent = `
+          <div class="p-4 max-w-6xl mx-auto">
+            <div class="border-b-2 border-slate-800 pb-2 mb-3 flex items-baseline justify-between">
+              <h1 class="text-base font-bold">${titleVal}</h1>
+              <span class="text-xs text-slate-600">${escapeHtml(metaText)}</span>
+            </div>
+            ${noteVal ? `<div class="mb-3 p-2.5 bg-slate-100 rounded border border-slate-300 text-xs font-bold">📢 全体指示: ${noteVal}</div>` : ''}
+            ${tableContent}
+          </div>
+        `;
+      } else {
+        const tableId = activeMainTab === 'run1to10'
+          ? 'tableRun1to10'
+          : (activeMainTab === 'run10to25' ? 'tableRun10to25' : 'vdotTable');
+        const tableEl = document.getElementById(tableId);
+        downloadName = activeMainTab === 'run1to10'
+          ? '1to10分間走_ペース目安表_印刷用.html'
+          : (activeMainTab === 'run10to25' ? '10to25分間走_平均ペース表_印刷用.html' : 'VDOT_目安表_印刷用.html');
+
+        bodyContent = `
+          <div class="p-3">
+            <div class="border-b-2 border-slate-800 pb-1.5 mb-2.5 flex items-baseline justify-between">
+              <h1 class="text-sm font-bold">${escapeHtml(titleText)}</h1>
+              <span class="text-[11px] text-slate-600">${escapeHtml(metaText)}</span>
+            </div>
+            ${tableEl ? tableEl.outerHTML : ''}
+          </div>
+        `;
+      }
+
+      const fullHtml = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(titleText)}</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+  <style>
+    @page { size: A4 landscape; margin: 7mm; }
+    body { background: white; color: black; font-family: sans-serif; font-size: 9.5px; }
+    .no-print { display: none !important; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #cbd5e1; padding: 3px 2px; text-align: center; position: static !important; }
+    input { border: none !important; background: transparent !important; font-weight: bold; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="no-print bg-slate-900 text-white p-3 flex items-center justify-between">
+    <span class="text-xs font-bold">🖨️ A4横向き印刷用ページ（自動で印刷画面が開かない場合は右のボタンを押してください）</span>
+    <button onclick="window.print()" class="px-4 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-lg">印刷 / PDF保存を実行</button>
+  </div>
+  ${bodyContent}
+  <script>
+    window.onload = function() { setTimeout(function() { window.print(); }, 400); };
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      if (openInNewTab) {
+        const win = window.open(url, '_blank');
+        if (!win) {
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = downloadName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      } else {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = downloadName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    function triggerPrintWorkflow(isGroupSheet = false) {
+      updatePrintHeaderMeta();
+      if (isGroupSheet) document.body.classList.add('printing-group-sheet');
+      else document.body.classList.remove('printing-group-sheet');
+      document.body.classList.add('in-page-print-mode');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        try { window.print(); } catch (e) {}
+      }, 150);
+    }
+
+    /* =========================================================
+       メイン初期化
+    ========================================================= */
+    function initApp() {
+      loadAppState();
+
+      // 保存されたセレクト値をUIへ反映
+      const trackLapSelect = document.getElementById('trackLapSelect');
+      const trGroupCountSelect = document.getElementById('trGroupCountSelect');
+      const groupCountSelect = document.getElementById('groupCountSelect');
+      const weatherAdjustSelect = document.getElementById('weatherAdjustSelect');
+      const distStepSelect = document.getElementById('distStepSelect');
+      const toggleShowOutOfRange = document.getElementById('toggleShowOutOfRange');
+
+      if (trackLapSelect) trackLapSelect.value = String(trackLapLength);
+      if (trGroupCountSelect) trGroupCountSelect.value = String(maxGroupCount);
+      if (groupCountSelect) groupCountSelect.value = String(maxGroupCount);
+      if (weatherAdjustSelect) weatherAdjustSelect.value = String(weatherPenaltySecPerKm);
+      if (distStepSelect) distStepSelect.value = String(distStepMeters);
+      if (toggleShowOutOfRange) toggleShowOutOfRange.checked = showOutOfRangePaces;
+
+      // メインタブ切替
+      const mainTabBtns = document.querySelectorAll('.main-tab-btn');
+      const timeRunSharedPanel = document.getElementById('timeRunSharedPanel');
+
+      function switchMainTab(tabId) {
+        activeMainTab = tabId;
+        mainTabBtns.forEach(btn => {
+          const isMatch = btn.getAttribute('data-main-tab') === tabId;
+          if (isMatch) {
+            btn.className = 'main-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition bg-indigo-600 text-white shadow-sm';
+          } else {
+            btn.className = 'main-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition bg-white text-slate-700 hover:bg-slate-50 border border-slate-200';
+          }
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tabPanel_${tabId}`)?.classList.remove('hidden');
+
+        if (tabId === 'vdot') {
+          timeRunSharedPanel?.classList.add('hidden');
+        } else {
+          timeRunSharedPanel?.classList.remove('hidden');
+        }
+        updatePrintHeaderMeta();
+        renderTimeRunGroupSummaryBar();
+      }
+
+      mainTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchMainTab(btn.getAttribute('data-main-tab'));
+        });
+      });
+
+      // トラック周回切替
+      trackLapSelect?.addEventListener('change', (e) => {
+        trackLapLength = parseInt(e.target.value, 10) || 0;
+        saveAppState();
+        renderRun1to10Table();
+        renderRun10to25Table();
+        runReversePaceCalc(false);
+        runTargetDistCalc(false);
+      });
+
+      // 班数同期（時間走タブ＆VDOTタブ共通）
+      function handleGroupCountChange(val) {
+        maxGroupCount = parseInt(val, 10) || 4;
+        if (trGroupCountSelect) trGroupCountSelect.value = String(maxGroupCount);
+        if (groupCountSelect) groupCountSelect.value = String(maxGroupCount);
+        saveAppState();
+        renderRun1to10Table();
+        renderRun10to25Table();
+        refreshVdotDisplay();
+      }
+      trGroupCountSelect?.addEventListener('change', (e) => handleGroupCountChange(e.target.value));
+      groupCountSelect?.addEventListener('change', (e) => handleGroupCountChange(e.target.value));
+
+      // VDOT班のTペースを時間走タブへ自動連動反映
+      document.getElementById('btnSyncVdotToTimeRun')?.addEventListener('click', () => {
+        const activeKeys = getActiveGroupKeys();
+        let synced = 0;
+        activeKeys.forEach(g => {
+          const row = assignedGroups[g];
+          if (!row) return;
+          const tPace = row.pT1k;
+          const nearest10 = PACES_1_TO_10.reduce((prev, curr) =>
+            Math.abs(curr - tPace) < Math.abs(prev - tPace) ? curr : prev
+          );
+          const nearest25 = PACES_10_TO_25.reduce((prev, curr) =>
+            Math.abs(curr - tPace) < Math.abs(prev - tPace) ? curr : prev
+          );
+          tr1to10Groups[g] = nearest10;
+          tr10to25PaceGroups[g] = nearest25;
+          synced++;
+        });
+        if (synced === 0) {
+          showToast('先に「VDOT トレーニングゾーン表」タブでA〜H班を割り当ててください。');
+          return;
+        }
+        saveAppState();
+        renderRun1to10Table();
+        renderRun10to25Table();
+        showToast(`VDOT設定の ${synced} 班（Tペース）を時間走表に連動反映しました！`);
+      });
+
+      // スマホ最適化表示モード切替
+      const btnToggleMobileView = document.getElementById('btnToggleMobileView');
+      const toggleMobileShowGroupCol = document.getElementById('toggleMobileShowGroupCol');
+
+      function applyMobileViewUI() {
+        document.body.classList.toggle('mobile-view-mode', isMobileViewMode);
+        document.body.classList.toggle('mobile-show-group-col', mobileShowGroupCol);
+        if (btnToggleMobileView) {
+          btnToggleMobileView.textContent = isMobileViewMode ? '📱 スマホ表示: ON' : '📱 スマホ表示: OFF';
+          btnToggleMobileView.className = isMobileViewMode
+            ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 border border-indigo-700 transition shadow-sm'
+            : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition shadow-sm';
+        }
+        if (toggleMobileShowGroupCol) toggleMobileShowGroupCol.checked = mobileShowGroupCol;
+      }
+
+      btnToggleMobileView?.addEventListener('click', () => {
+        isMobileViewMode = !isMobileViewMode;
+        applyMobileViewUI();
+        saveAppState();
+        showToast(isMobileViewMode ? 'スマホ最適化表示に切り替えました（ヘッダー・左列固定）' : 'PC標準表示に戻しました');
+      });
+
+      toggleMobileShowGroupCol?.addEventListener('change', (e) => {
+        mobileShowGroupCol = e.target.checked;
+        applyMobileViewUI();
+      });
+
+      // 時間走タブ：選択した班のみ表に抽出
+      const btnFilterOnlyTrGroups = document.getElementById('btnFilterOnlyTrGroups');
+      function updateTrFilterBtnUI() {
+        if (!btnFilterOnlyTrGroups) return;
+        btnFilterOnlyTrGroups.textContent = `選択した班のみ表に抽出: ${onlyShowTrGroupedRows ? 'ON' : 'OFF'}`;
+        btnFilterOnlyTrGroups.className = onlyShowTrGroupedRows
+          ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-700 text-white border border-emerald-800 transition'
+          : 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition';
+      }
+
+      btnFilterOnlyTrGroups?.addEventListener('click', () => {
+        onlyShowTrGroupedRows = !onlyShowTrGroupedRows;
+        updateTrFilterBtnUI();
+        renderRun1to10Table();
+        renderRun10to25Table();
+      });
+
+      // 時間列クイック切替ボタン（1〜10分間走）
+      const r10ColBtns = document.querySelectorAll('.r10-col-btn');
+      r10ColBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          run1to10ColFilter = btn.getAttribute('data-r10-cols') || 'all';
+          r10ColBtns.forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'r10-col-btn px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white transition'
+              : 'r10-col-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition';
+          });
+          renderRun1to10Table();
+        });
+      });
+
+      // 時間列クイック切替ボタン（10〜25分間走）
+      const r25ColBtns = document.querySelectorAll('.r25-col-btn');
+      r25ColBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          run10to25ColFilter = btn.getAttribute('data-r25-cols') || 'all';
+          r25ColBtns.forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'r25-col-btn px-2 py-1 rounded-lg font-bold bg-emerald-600 text-white transition'
+              : 'r25-col-btn px-2 py-1 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition';
+          });
+          renderRun10to25Table();
+        });
+      });
+
+      // 時間走の班ハイライト解除
+      document.getElementById('btnClearTrGroups')?.addEventListener('click', () => {
+        ALL_GROUP_KEYS.forEach(g => {
+          tr1to10Groups[g] = null;
+          tr10to25PaceGroups[g] = null;
+        });
+        tr1to10Pinned.clear();
+        tr10to25Pinned.clear();
+        highlightedCalcPace = null;
+        onlyShowTrGroupedRows = false;
+        updateTrFilterBtnUI();
+        saveAppState();
+        renderRun1to10Table();
+        renderRun10to25Table();
+        showToast('時間走表の班ハイライトとピン留めを解除しました。');
+      });
+
+      // 即時逆算パネルの開閉
+      document.getElementById('btnToggleQuickCalc')?.addEventListener('click', () => {
+        document.getElementById('quickCalcBox')?.classList.toggle('hidden');
+      });
+
+      document.getElementById('btnRunReversePace')?.addEventListener('click', () => runReversePaceCalc(true));
+      document.getElementById('btnRunTargetDist')?.addEventListener('click', () => runTargetDistCalc(true));
+
+      // タブ2：軸切替（ペース基準 ⇄ 距離基準）
+      const btnAxisByPace = document.getElementById('btnAxisByPace');
+      const btnAxisByDist = document.getElementById('btnAxisByDist');
+
+      function updateAxisButtonsUI() {
+        if (run10to25Axis === 'pace') {
+          if (btnAxisByPace) btnAxisByPace.className = 'px-3 py-1.5 rounded-lg font-bold bg-white text-emerald-800 shadow-sm transition';
+          if (btnAxisByDist) btnAxisByDist.className = 'px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition';
+        } else {
+          if (btnAxisByDist) btnAxisByDist.className = 'px-3 py-1.5 rounded-lg font-bold bg-white text-emerald-800 shadow-sm transition';
+          if (btnAxisByPace) btnAxisByPace.className = 'px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      }
+
+      btnAxisByPace?.addEventListener('click', () => {
+        run10to25Axis = 'pace';
+        updateAxisButtonsUI();
+        saveAppState();
+        renderRun10to25Table();
+        updatePrintHeaderMeta();
+      });
+
+      btnAxisByDist?.addEventListener('click', () => {
+        run10to25Axis = 'distance';
+        updateAxisButtonsUI();
+        saveAppState();
+        renderRun10to25Table();
+        updatePrintHeaderMeta();
+      });
+
+      distStepSelect?.addEventListener('change', (e) => {
+        distStepMeters = parseInt(e.target.value, 10) || 200;
+        saveAppState();
+        renderRun10to25Table();
+      });
+
+      toggleShowOutOfRange?.addEventListener('change', (e) => {
+        showOutOfRangePaces = e.target.checked;
+        saveAppState();
+        renderRun10to25Table();
+      });
+
+      /* =========================================================
+         VDOTタブ（参考コードの全機能をそのまま実装）
+      ========================================================= */
+      const tableBody = document.getElementById('vdotTableBody');
+      const recordCountEl = document.getElementById('recordCount');
+      const noResultsEl = document.getElementById('noResults');
+      const noResultsTextEl = document.getElementById('noResultsText');
+      const searchInput = document.getElementById('searchInput');
+      const toggleTrackSeconds = document.getElementById('toggleTrackSeconds');
+      const toggleShowMidLaps = document.getElementById('toggleShowMidLaps');
+      const activeGroupBanner = document.getElementById('activeGroupBanner');
+      const groupCardsContainer = document.getElementById('groupCardsContainer');
+      const groupBadgeCount = document.getElementById('groupBadgeCount');
+      const btnFilterOnlyGroups = document.getElementById('btnFilterOnlyGroups');
+      const weatherAdjustNotice = document.getElementById('weatherAdjustNotice');
+
+      function updateTableColumnHeaders() {
+        const thZoneI = document.getElementById('thZoneI');
+        const thZoneR = document.getElementById('thZoneR');
+        const subThR400 = document.getElementById('subThR400');
+        const subThGroupRange = document.getElementById('subThGroupRange');
+        const midCols = document.querySelectorAll('.mid-lap-col');
+        const activeKeys = getActiveGroupKeys();
+        if (subThGroupRange) subThGroupRange.textContent = `${activeKeys[0]} 〜 ${activeKeys[activeKeys.length - 1]}`;
+        if (showMidDistanceLaps) {
+          thZoneI?.setAttribute('colspan', '3');
+          thZoneR?.setAttribute('colspan', '4');
+          subThR400?.classList.remove('border-l', 'border-slate-200');
+          midCols.forEach(el => el.classList.remove('hidden'));
+        } else {
+          thZoneI?.setAttribute('colspan', '2');
+          thZoneR?.setAttribute('colspan', '2');
+          subThR400?.classList.add('border-l', 'border-slate-200');
+          midCols.forEach(el => el.classList.add('hidden'));
+        }
+      }
+
+      function updateGroupBannerUI() {
+        const activeKeys = getActiveGroupKeys();
+        let count = 0;
+        ALL_GROUP_KEYS.forEach(g => {
+          if (assignedGroups[g]) {
+            const updated = findRowAcrossAllData(assignedGroups[g].rowId, currentProfileMode);
+            if (updated) assignedGroups[g] = updated;
+            if (activeKeys.includes(g)) count++;
+          }
+        });
+        if (groupBadgeCount) groupBadgeCount.textContent = count;
+
+        if (count === 0) {
+          activeGroupBanner?.classList.add('hidden');
+          if (onlyShowGroupedRows) {
+            onlyShowGroupedRows = false;
+            if (btnFilterOnlyGroups) {
+              btnFilterOnlyGroups.textContent = '選択した班のみ表に抽出: OFF';
+              btnFilterOnlyGroups.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition';
+            }
+          }
+          return;
+        }
+
+        activeGroupBanner?.classList.remove('hidden');
+        if (!groupCardsContainer) return;
+        groupCardsContainer.innerHTML = '';
+
+        const colors = {
+          A: 'border-rose-300 bg-rose-50/80 text-rose-900',
+          B: 'border-amber-300 bg-amber-50/80 text-amber-900',
+          C: 'border-emerald-300 bg-emerald-50/80 text-emerald-900',
+          D: 'border-indigo-300 bg-indigo-50/80 text-indigo-900',
+          E: 'border-purple-300 bg-purple-50/80 text-purple-900',
+          F: 'border-cyan-300 bg-cyan-50/80 text-cyan-900',
+          G: 'border-teal-300 bg-teal-50/80 text-teal-900',
+          H: 'border-slate-300 bg-slate-100/80 text-slate-900'
+        };
+        const badgeColors = {
+          A: 'bg-rose-600 text-white', B: 'bg-amber-500 text-white',
+          C: 'bg-emerald-600 text-white', D: 'bg-indigo-600 text-white',
+          E: 'bg-purple-600 text-white', F: 'bg-cyan-600 text-white',
+          G: 'bg-teal-600 text-white', H: 'bg-slate-700 text-white'
+        };
+
+        activeKeys.forEach(g => {
+          const row = assignedGroups[g];
+          const div = document.createElement('div');
+          if (!row) {
+            div.className = 'rounded-xl border border-dashed border-slate-300 bg-white/50 p-3 flex items-center justify-between text-xs text-slate-400';
+            div.innerHTML = `<span><strong>${g}班:</strong> 未選択</span><span class="text-[10px]">表の[${g}]で登録</span>`;
+          } else {
+            const labelTime = row.isCustom ? row.timeStr : `${row.distance}m: ${row.timeStr}`;
+            div.className = `rounded-xl border ${colors[g]} p-3 shadow-sm flex flex-col justify-between text-xs`;
+            div.innerHTML = `
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="inline-flex items-center gap-1.5 font-bold">
+                  <span class="px-2 py-0.5 rounded ${badgeColors[g]} text-[11px]">${g}班</span>
+                  <span>${escapeHtml(labelTime)}</span>
+                  <span class="text-[10px] opacity-75">(VDOT ${row.vdot.toFixed(1)})</span>
+                </span>
+                <button data-clear-group="${g}" class="text-slate-400 hover:text-rose-600 font-bold px-1 no-print" title="解除">✕</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1 font-mono text-[11px] bg-white/80 rounded-lg p-1.5 border border-black/5">
+                <div><span class="text-slate-400 text-[10px]">T 1k:</span> <strong>${formatMinutesSeconds(row.pT1k)}</strong></div>
+                <div><span class="text-slate-400 text-[10px]">I 1k:</span> <strong class="text-rose-700">${formatMinutesSeconds(row.pI1000)}</strong></div>
+                <div><span class="text-slate-400 text-[10px]">I 800:</span> <strong class="text-rose-700">${formatMinutesSeconds(row.pI800, false, true)}</strong></div>
+                <div><span class="text-slate-400 text-[10px]">10分T:</span> <strong class="text-amber-800">${formatDistanceMeters((1000 * 600) / row.pT1k)}m</strong></div>
+                <div><span class="text-slate-400 text-[10px]">20分T:</span> <strong class="text-amber-800">${formatDistanceMeters((1000 * 1200) / row.pT1k)}m</strong></div>
+                <div><span class="text-slate-400 text-[10px]">R 400:</span> <strong class="text-purple-700">${formatMinutesSeconds(row.pR400, true, true)}</strong></div>
+              </div>
+            `;
+          }
+          groupCardsContainer.appendChild(div);
+        });
+
+        groupCardsContainer.querySelectorAll('[data-clear-group]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            assignedGroups[btn.getAttribute('data-clear-group')] = null;
+            saveAppState();
+            refreshVdotDisplay();
+          });
+        });
+      }
+
+      function generateGroupShareText() {
+        const activeKeys = getActiveGroupKeys().filter(g => assignedGroups[g] !== null);
+        if (activeKeys.length === 0) return '';
+        const title = document.getElementById('sheetTitleInput')?.value || '本日のポイント練習・班別設定タイム';
+        const note = document.getElementById('sheetNoteInput')?.value || '';
+        const weatherText = weatherPenaltySecPerKm > 0 ? `（※気象・暑熱補正 +${weatherPenaltySecPerKm}秒/km 適用済）` : '';
+        let lines = [`🏃 【${title}】${weatherText}`];
+        if (note) lines.push(`📢 指示: ${note}`);
+        lines.push('------------------------');
+        activeKeys.forEach(g => {
+          const r = assignedGroups[g];
+          const label = groupNotes[g] ? `${g}班 (${groupNotes[g]})` : `${g}班`;
+          const baseTime = r.isCustom ? r.timeStr : `${r.distance}m ${r.timeStr}`;
+          const t10m = formatDistanceMeters((1000 * 600) / r.pT1k);
+          const t20m = formatDistanceMeters((1000 * 1200) / r.pT1k);
+          lines.push(`■ ${label} [基準: ${baseTime} / VDOT ${r.vdot.toFixed(1)}]`);
+          lines.push(`・Eジョグ: ${formatMinutesSeconds(r.pEasyFast1k)}〜${formatMinutesSeconds(r.pEasySlow1k)}/km`);
+          lines.push(`・Tペース: ${formatMinutesSeconds(r.pT1k)}/km（10分間走目安 ${t10m}m / 20分間走目安 ${t20m}m）`);
+          lines.push(`・Iペース: 1000m ${formatMinutesSeconds(r.pI1000)} / 800m ${formatMinutesSeconds(r.pI800, false, true)} / 400m ${formatMinutesSeconds(r.pI400, true, true)}`);
+          lines.push(`・Rペース: 600m ${formatMinutesSeconds(r.pR600, true, true)} / 400m ${formatMinutesSeconds(r.pR400, true, true)} / 300m ${formatMinutesSeconds(r.pR300, true, true)} / 200m ${formatMinutesSeconds(r.pR200, true, true)}`);
+          lines.push('');
+        });
+        return lines.join('\n');
+      }
+
+      function renderGroupSheetModalContent() {
+        const container = document.getElementById('groupSheetContent');
+        if (!container) return;
+        const activeKeys = getActiveGroupKeys().filter(g => assignedGroups[g] !== null);
+        if (activeKeys.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-300 text-slate-500 text-xs">
+              まだ班にタイムが割り当てられていません。<br>「VDOT トレーニングゾーン表」タブの左端にある <strong>[A]〜[${getActiveGroupKeys().slice(-1)[0]}]</strong> ボタンを押して各班の基準タイムを選択してください。
+            </div>
+          `;
+          return;
+        }
+        container.innerHTML = `
+          <div class="overflow-x-auto border border-slate-300 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+              <thead>
+                <tr class="bg-slate-800 text-white font-sans text-xs">
+                  <th class="py-2.5 px-3">班 / メンバー・メニューメモ</th>
+                  <th class="py-2.5 px-2 text-center">基準タイム</th>
+                  <th class="py-2.5 px-2 text-center bg-emerald-900">E ジョグ(1k)</th>
+                  <th class="py-2.5 px-2 text-center bg-amber-800">T ペース / 時間走目安<span class="block text-[10px] font-normal text-amber-200">10分間走 / 20分間走</span></th>
+                  <th class="py-2.5 px-2 text-center bg-rose-800">I 1000m / 800m / 400m</th>
+                  <th class="py-2.5 px-2 text-center bg-purple-900">R 600 / 400 / 300 / 200m</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-300">
+                ${activeKeys.map(g => {
+                  const r = assignedGroups[g];
+                  const dispTime = r.isCustom ? r.timeStr : `${r.distance}m<br>${r.timeStr}`;
+                  const t10m = formatDistanceMeters((1000 * 600) / r.pT1k);
+                  const t20m = formatDistanceMeters((1000 * 1200) / r.pT1k);
+                  return `
+                    <tr class="bg-white">
+                      <td class="py-3 px-3 font-sans w-60">
+                        <div class="flex items-center gap-2 mb-1">
+                          <span class="px-2.5 py-0.5 rounded font-bold bg-slate-900 text-white text-xs">${g}班</span>
+                          <span class="text-[11px] font-bold text-indigo-700">VDOT ${r.vdot.toFixed(1)}</span>
+                        </div>
+                        <input type="text" data-group-note="${g}" value="${escapeHtml(groupNotes[g] || '')}" placeholder="選手名や本数を入力..." class="w-full px-2 py-1 text-xs border border-slate-200 rounded bg-slate-50">
+                      </td>
+                      <td class="py-3 px-2 text-center font-bold text-slate-900 text-xs">${dispTime}</td>
+                      <td class="py-3 px-2 text-center text-emerald-800 font-semibold">${formatMinutesSeconds(r.pEasyFast1k)}~${formatMinutesSeconds(r.pEasySlow1k)}</td>
+                      <td class="py-3 px-2 text-center text-amber-900 bg-amber-50/30">
+                        <div class="font-bold text-sm">${formatMinutesSeconds(r.pT1k)}/km</div>
+                        <div class="text-[11px] text-amber-800">10分: <strong>${t10m}m</strong> / 20分: <strong>${t20m}m</strong></div>
+                      </td>
+                      <td class="py-3 px-2 text-center text-rose-900 bg-rose-50/40">
+                        <div class="font-bold text-sm">1k: ${formatMinutesSeconds(r.pI1000)}</div>
+                        <div class="text-xs text-rose-700">800: ${formatMinutesSeconds(r.pI800, false, true)} / 400: ${formatMinutesSeconds(r.pI400, true, true)}</div>
+                      </td>
+                      <td class="py-3 px-2 text-center text-purple-900 bg-purple-50/40">
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-xs">
+                          <span>600: <strong>${formatMinutesSeconds(r.pR600, true, true)}</strong></span>
+                          <span>400: <strong>${formatMinutesSeconds(r.pR400, true, true)}</strong></span>
+                          <span>300: <strong>${formatMinutesSeconds(r.pR300, true, true)}</strong></span>
+                          <span>200: <strong>${formatMinutesSeconds(r.pR200, true, true)}</strong></span>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.querySelectorAll('[data-group-note]').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            groupNotes[inp.getAttribute('data-group-note')] = e.target.value;
+            saveAppState();
+          });
+        });
+      }
+
+      function openRowDetailModal(row) {
+        const modal = document.getElementById('rowDetailModal');
+        const title = document.getElementById('detailModalTitle');
+        const subtitle = document.getElementById('detailModalSubtitle');
+        const body = document.getElementById('rowDetailBody');
+        if (!modal || !body) return;
+
+        const headingTime = row.isCustom ? row.timeStr : `${row.distance}m ${row.timeStr}`;
+        title.textContent = `${headingTime} （VDOT: ${row.vdot.toFixed(1)}）全距離スプリット＆時間走目安`;
+        subtitle.textContent = currentProfileMode === 'standard'
+          ? 'モード: ダニエルズ標準（長距離・駅伝基準）'
+          : 'モード: 中高生・中距離スピード型（800m/1500m実戦補正）';
+
+        const eq800 = formatMinutesSeconds(solveRaceTimeSeconds(row.vdot, 800), true, false);
+        const eq1500 = formatMinutesSeconds(solveRaceTimeSeconds(row.vdot, 1500));
+        const eq3000 = formatMinutesSeconds(solveRaceTimeSeconds(row.vdot, 3000));
+        const eq5000 = formatMinutesSeconds(solveRaceTimeSeconds(row.vdot, 5000));
+        const req400Sprint = Math.max(46.0, (row.pR400 - 5.5)).toFixed(1);
+        const distances = [200, 300, 400, 600, 800, 1000, 1200, 1600, 2000];
+
+        body.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div><span class="text-[10px] text-slate-400 block">800m相当</span><strong class="font-mono text-sm text-slate-800">${eq800}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">1500m相当</span><strong class="font-mono text-sm text-slate-800">${eq1500}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">3000m相当</span><strong class="font-mono text-sm text-slate-800">${eq3000}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">5000m相当</span><strong class="font-mono text-sm text-slate-800">${eq5000}</strong></div>
+            <div class="col-span-2 sm:col-span-1 bg-indigo-50 rounded-lg p-1 border border-indigo-100">
+              <span class="text-[10px] text-indigo-600 block">推奨400mスピード</span>
+              <strong class="font-mono text-sm text-indigo-900">${req400Sprint}"以内</strong>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 bg-amber-50/70 p-3 rounded-xl border border-amber-200 text-center font-mono">
+            <div><span class="text-[10px] font-sans text-amber-800 block">Tペース 10分間走目安</span><strong class="text-sm text-amber-950">${formatDistanceMeters((1000 * 600) / row.pT1k)}m</strong></div>
+            <div><span class="text-[10px] font-sans text-amber-800 block">Tペース 15分間走目安</span><strong class="text-sm text-amber-950">${formatDistanceMeters((1000 * 900) / row.pT1k)}m</strong></div>
+            <div><span class="text-[10px] font-sans text-amber-800 block">Tペース 20分間走目安</span><strong class="text-sm text-amber-950">${formatDistanceMeters((1000 * 1200) / row.pT1k)}m</strong></div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-center font-mono text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-sans border-b border-slate-200">
+                  <th class="py-2 px-2">距離</th>
+                  <th class="py-2 px-2 bg-amber-50 text-amber-900">T ペース (閾値)</th>
+                  <th class="py-2 px-2 bg-rose-50 text-rose-900">I ペース (VO2max)</th>
+                  <th class="py-2 px-2 bg-purple-50 text-purple-900">R ペース (レペ)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${distances.map(d => {
+                  const tSec = (row.pT1k / 1000) * d;
+                  const iSec = (row.pI1000 / 1000) * d;
+                  const rSec = (row.pR400 / 400) * d;
+                  const isShort = d <= 600;
+                  return `
+                    <tr>
+                      <td class="py-1.5 px-2 font-bold bg-slate-50">${d}m</td>
+                      <td class="py-1.5 px-2 text-amber-800">${formatMinutesSeconds(tSec, d <= 400, isShort)}</td>
+                      <td class="py-1.5 px-2 text-rose-700 font-semibold">${formatMinutesSeconds(iSec, d <= 400, isShort)}</td>
+                      <td class="py-1.5 px-2 text-purple-700 font-semibold">${d <= 800 ? formatMinutesSeconds(rSec, true, isShort) : '-'}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+      }
+
+      function renderVdotTable(data) {
+        if (!tableBody) return;
+        tableBody.innerHTML = '';
+        updatePrintHeaderMeta();
+        updateTableColumnHeaders();
+        updateGroupBannerUI();
+
+        const activeKeys = getActiveGroupKeys();
+        const filter = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const groupedRowIds = new Set(activeKeys.map(g => assignedGroups[g]?.rowId).filter(Boolean));
+
+        const filtered = (data || []).filter(item => {
+          if (onlyShowGroupedRows && !groupedRowIds.has(item.rowId) && !pinnedRowIds.has(item.rowId)) return false;
+          if (!filter) return true;
+          const badgeMatch = item.badge && item.badge.text.toLowerCase().includes(filter);
+          return item.timeStr.toLowerCase().includes(filter) || item.vdot.toFixed(1).includes(filter) || badgeMatch;
+        });
+
+        if (recordCountEl) recordCountEl.textContent = filtered.length;
+        if (filtered.length === 0) {
+          noResultsEl?.classList.remove('hidden');
+          if (noResultsTextEl) {
+            noResultsTextEl.textContent = currentDistance === 'custom'
+              ? '上のフォームから競技種目とタイムを入力して「＋ ゾーン算出・追加」を押してください。'
+              : '該当するタイムデータが見つかりませんでした。';
+          }
+          return;
+        }
+        noResultsEl?.classList.add('hidden');
+
+        const fragment = document.createDocumentFragment();
+        const gridColsClass = activeKeys.length > 4 ? 'grid grid-cols-4 gap-0.5' : 'inline-flex items-center gap-0.5';
+        const btnSizeClass = activeKeys.length > 4 ? 'w-4 h-4 text-[9px]' : 'w-5 h-5 text-[10px]';
+
+        filtered.forEach((row, idx) => {
+          const tr = document.createElement('tr');
+          const isPinned = pinnedRowIds.has(row.rowId);
+          const matchedGroups = activeKeys.filter(g => assignedGroups[g]?.rowId === row.rowId);
+          const solidRowBg = (isPinned || matchedGroups.length > 0)
+            ? 'bg-indigo-100'
+            : (idx % 2 === 0 ? 'bg-white' : 'bg-slate-50');
+          const baseBg = (isPinned || matchedGroups.length > 0)
+            ? 'bg-indigo-100 ring-1 ring-inset ring-indigo-300'
+            : solidRowBg;
+
+          tr.className = `${baseBg} hover:bg-indigo-50 transition cursor-pointer`;
+          tr.addEventListener('click', () => {
+            if (pinnedRowIds.has(row.rowId)) pinnedRowIds.delete(row.rowId);
+            else pinnedRowIds.add(row.rowId);
+            renderVdotTable(data);
+          });
+
+          const midClass = showMidDistanceLaps ? '' : 'hidden';
+          const r400Border = showMidDistanceLaps ? '' : 'border-l border-slate-200';
+          const groupBtnHtml = activeKeys.map(g => {
+            const isActive = assignedGroups[g]?.rowId === row.rowId;
+            const activeStyle = isActive ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-slate-200';
+            return `<button data-assign-group="${g}" class="${btnSizeClass} rounded leading-none flex items-center justify-center ${activeStyle} transition" title="${g}班に割当">${g}</button>`;
+          }).join('');
+          const badgeHtml = row.badge
+            ? `<span class="block text-[9px] font-sans font-semibold px-1 py-0.2 mt-0.5 rounded border ${row.badge.color} leading-tight">${escapeHtml(row.badge.text)}</span>`
+            : '';
+          const deleteCustomBtnHtml = row.isCustom
+            ? `<button data-delete-custom="${row.rowId}" class="ml-1 px-1.5 py-0.5 text-[10px] text-slate-400 hover:text-rose-600 rounded hover:bg-rose-50 transition" title="削除">✕</button>`
+            : '';
+
+          tr.innerHTML = `
+            <td class="sticky-col-group mobile-hide-col ${solidRowBg} py-1.5 px-1.5 text-center w-24 min-w-[6rem] border-r border-slate-200 no-print">
+              <div class="${gridColsClass} mx-auto w-fit">${groupBtnHtml}</div>
+            </td>
+            <td class="sticky-col-pace ${solidRowBg} py-2 px-2.5 text-center font-bold text-slate-900 w-32 min-w-[7.5rem] border-r border-slate-300 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
+              <div>${isPinned ? '📌 ' : ''}${matchedGroups.length ? `<span class="px-1 py-0.2 bg-indigo-600 text-white rounded text-[10px] mr-1">${matchedGroups.join('/')}班</span>` : ''}${escapeHtml(row.timeStr)}</div>
+              ${badgeHtml}
+            </td>
+            <td class="py-2 px-2 text-center font-bold text-indigo-700 bg-indigo-50/20">${row.vdot.toFixed(1)}</td>
+            <td class="py-2 px-2.5 text-center border-l border-slate-200 text-emerald-700 font-medium whitespace-nowrap text-xs">${formatMinutesSeconds(row.pEasyFast1k)}<span class="text-slate-400 mx-0.5">~</span>${formatMinutesSeconds(row.pEasySlow1k)}</td>
+            <td class="py-2 px-2.5 text-center border-l border-slate-200 text-cyan-700 font-medium">${formatMinutesSeconds(row.pM1k)}</td>
+            <td class="py-2 px-2 text-center border-l border-slate-200 text-amber-700 font-medium">${formatMinutesSeconds(row.pT1k)}</td>
+            <td class="py-2 px-2 text-center text-amber-600 font-normal text-xs">${formatMinutesSeconds(row.pT400, true, true)}</td>
+            <td class="py-2 px-2 text-center border-l border-slate-200 text-rose-700 font-bold">${formatMinutesSeconds(row.pI1000)}</td>
+            <td class="py-2 px-2 text-center text-rose-700 font-medium text-xs mid-lap-col ${midClass} bg-rose-50/20">${formatMinutesSeconds(row.pI800, false, true)}</td>
+            <td class="py-2 px-2 text-center text-rose-600 font-normal text-xs">${formatMinutesSeconds(row.pI400, true, true)}</td>
+            <td class="py-2 px-2 text-center border-l border-slate-200 text-purple-700 font-medium text-xs mid-lap-col ${midClass} bg-purple-50/20">${formatMinutesSeconds(row.pR600, true, true)}</td>
+            <td class="py-2 px-2 text-center ${r400Border} text-purple-700 font-bold">${formatMinutesSeconds(row.pR400, true, true)}</td>
+            <td class="py-2 px-2 text-center text-purple-700 font-medium text-xs mid-lap-col ${midClass} bg-purple-50/20">${formatMinutesSeconds(row.pR300, true, true)}</td>
+            <td class="py-2 px-2 text-center text-purple-600 font-normal text-xs">${formatMinutesSeconds(row.pR200, true, true)}</td>
+            <td class="py-2 px-2 text-center border-l border-slate-200 no-print whitespace-nowrap">
+              <button data-open-detail class="px-2 py-1 text-[11px] font-sans font-semibold rounded bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 transition">詳細</button>${deleteCustomBtnHtml}
+            </td>
+          `;
+
+          tr.querySelectorAll('[data-assign-group]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const g = btn.getAttribute('data-assign-group');
+              assignedGroups[g] = assignedGroups[g]?.rowId === row.rowId ? null : row;
+              saveAppState();
+              renderVdotTable(data);
+            });
+          });
+          tr.querySelector('[data-open-detail]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openRowDetailModal(row);
+          });
+          tr.querySelector('[data-delete-custom]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            customRows = customRows.filter(item => item.rowId !== row.rowId);
+            ALL_GROUP_KEYS.forEach(g => {
+              if (assignedGroups[g]?.rowId === row.rowId) assignedGroups[g] = null;
+            });
+            saveAppState();
+            renderVdotTable(customRows);
+          });
+          fragment.appendChild(tr);
+        });
+        tableBody.appendChild(fragment);
+      }
+
+      function refreshVdotDisplay() {
+        if (currentDistance === 'custom') {
+          customRows = customRows.map(row => ({ ...row, ...getZonePaces(calculateVDOT(row.distance, row.raceTimeSec), currentProfileMode) }));
+          renderVdotTable(customRows);
+        } else {
+          renderVdotTable(allData[currentProfileMode][currentDistance]);
+        }
+      }
+
+      weatherAdjustSelect?.addEventListener('change', (e) => {
+        weatherPenaltySecPerKm = parseInt(e.target.value, 10) || 0;
+        if (weatherAdjustNotice) {
+          weatherAdjustNotice.innerHTML = weatherPenaltySecPerKm > 0
+            ? `<span class="text-rose-600 font-bold">🌡️ 現在、E・M・T・Iペースに 1kmあたり +${weatherPenaltySecPerKm}秒の安全補正を適用中です。</span>`
+            : '💡 大所帯の部活では6班・8班に拡張可能。夏場は暑熱補正でオーバートレーニングを防止できます。';
+        }
+        regenerateAllDatasets();
+        saveAppState();
+        refreshVdotDisplay();
+      });
+
+      toggleTrackSeconds?.addEventListener('change', (e) => {
+        useTrackSecondsFor400 = e.target.checked;
+        refreshVdotDisplay();
+      });
+      toggleShowMidLaps?.addEventListener('change', (e) => {
+        showMidDistanceLaps = e.target.checked;
+        refreshVdotDisplay();
+      });
+      btnFilterOnlyGroups?.addEventListener('click', () => {
+        onlyShowGroupedRows = !onlyShowGroupedRows;
+        btnFilterOnlyGroups.textContent = `選択した班のみ表に抽出: ${onlyShowGroupedRows ? 'ON' : 'OFF'}`;
+        btnFilterOnlyGroups.className = onlyShowGroupedRows
+          ? 'px-3 py-1 text-xs font-bold rounded-lg bg-emerald-700 text-white border border-emerald-800 transition'
+          : 'px-3 py-1 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition';
+        refreshVdotDisplay();
+      });
+
+      document.getElementById('btnClearAllGroups')?.addEventListener('click', () => {
+        ALL_GROUP_KEYS.forEach(g => { assignedGroups[g] = null; });
+        onlyShowGroupedRows = false;
+        if (btnFilterOnlyGroups) {
+          btnFilterOnlyGroups.textContent = '選択した班のみ表に抽出: OFF';
+          btnFilterOnlyGroups.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition';
+        }
+        saveAppState();
+        refreshVdotDisplay();
+      });
+
+      const modeStandardBtn = document.getElementById('modeStandard');
+      const modeMidDistanceBtn = document.getElementById('modeMidDistance');
+      const modeDescEl = document.getElementById('modeDescription');
+
+      modeStandardBtn?.addEventListener('click', () => {
+        currentProfileMode = 'standard';
+        modeStandardBtn.className = 'profile-mode-btn px-3 py-1 rounded-md font-semibold bg-white text-indigo-700 shadow-sm transition';
+        if (modeMidDistanceBtn) modeMidDistanceBtn.className = 'profile-mode-btn px-3 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition';
+        if (modeDescEl) modeDescEl.textContent = '※原典基準：E＝62〜71%幅、M＝フルマラソン予測逆算、T＝88%、I＝99% VO2max、R＝107% VO2max。';
+        refreshVdotDisplay();
+      });
+      modeMidDistanceBtn?.addEventListener('click', () => {
+        currentProfileMode = 'mid-distance';
+        modeMidDistanceBtn.className = 'profile-mode-btn px-3 py-1 rounded-md font-semibold bg-white text-indigo-700 shadow-sm transition';
+        if (modeStandardBtn) modeStandardBtn.className = 'profile-mode-btn px-3 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition';
+        if (modeDescEl) modeDescEl.textContent = '※中高生・中距離補正：I＝103% VO2max（約3000mペース）、R＝113% VO2max（800m〜1500m実戦スピード比率）。';
+        refreshVdotDisplay();
+      });
+
+      const distButtons = document.querySelectorAll('.dist-tab-btn');
+      const customDrawer = document.getElementById('customCalculatorDrawer');
+      distButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          distButtons.forEach(b => {
+            b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-sm');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-sm');
+          const target = btn.dataset.distance;
+          if (target === 'custom') {
+            customDrawer?.classList.remove('hidden');
+            currentDistance = 'custom';
+            renderVdotTable(customRows);
+          } else {
+            customDrawer?.classList.add('hidden');
+            currentDistance = parseInt(target, 10);
+            renderVdotTable(allData[currentProfileMode][currentDistance]);
+          }
+        });
+      });
+
+      document.getElementById('btnCalculateCustom')?.addEventListener('click', () => {
+        const dist = parseInt(document.getElementById('customDistSelect')?.value, 10);
+        const m = parseInt(document.getElementById('customMin')?.value, 10) || 0;
+        const s = parseFloat(document.getElementById('customSec')?.value) || 0;
+        const totalSec = m * 60 + s;
+        const fb = document.getElementById('customCalcFeedback');
+        if (totalSec < 30) {
+          if (fb) fb.textContent = "※ 30秒以上の正しいタイムを入力してください。";
+          return;
+        }
+        const vdot = calculateVDOT(dist, totalSec);
+        if (vdot <= 0 || !isFinite(vdot)) {
+          if (fb) fb.textContent = "※ 計算範囲外の数値です。";
+          return;
+        }
+        const newRow = {
+          rowId: `custom_${dist}_${totalSec}_${Date.now()}`,
+          distance: dist,
+          raceTimeSec: totalSec,
+          timeStr: `${dist}m @ ${formatTimeCol(totalSec)}`,
+          badge: getStudentMilestoneBadge(dist, totalSec),
+          isCustom: true,
+          ...getZonePaces(vdot, currentProfileMode)
+        };
+        customRows.unshift(newRow);
+        saveAppState();
+        if (fb) fb.textContent = `✓ VDOT: ${vdot.toFixed(1)} を追加しました`;
+        renderVdotTable(customRows);
+      });
+
+      document.getElementById('btnClearCustomRows')?.addEventListener('click', () => {
+        customRows.forEach(r => {
+          ALL_GROUP_KEYS.forEach(g => {
+            if (assignedGroups[g]?.rowId === r.rowId) assignedGroups[g] = null;
+          });
+        });
+        customRows = [];
+        saveAppState();
+        renderVdotTable(customRows);
+      });
+
+      searchInput?.addEventListener('input', () => {
+        renderVdotTable(currentDistance === 'custom' ? customRows : allData[currentProfileMode][currentDistance]);
+      });
+
+      document.getElementById('btnResetFilter')?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        pinnedRowIds.clear();
+        renderVdotTable(currentDistance === 'custom' ? customRows : allData[currentProfileMode][currentDistance]);
+      });
+
+      document.getElementById('sheetTitleInput')?.addEventListener('input', saveAppState);
+      document.getElementById('sheetNoteInput')?.addEventListener('input', saveAppState);
+
+      // ヘッダー共通ボタン（CSV / 印刷）
+      document.getElementById('btnExportCsv')?.addEventListener('click', exportCurrentTabCsv);
+      document.getElementById('btnPrint')?.addEventListener('click', () => triggerPrintWorkflow(false));
+      document.getElementById('btnExecNativePrint')?.addEventListener('click', () => { try { window.print(); } catch (e) {} });
+      document.getElementById('btnOpenPrintNewTab')?.addEventListener('click', () => {
+        exportPrintableHtmlDocument(document.body.classList.contains('printing-group-sheet'), true);
+      });
+      document.getElementById('btnDownloadPrintHtml')?.addEventListener('click', () => {
+        exportPrintableHtmlDocument(document.body.classList.contains('printing-group-sheet'), false);
+      });
+      document.getElementById('btnExitPrintMode')?.addEventListener('click', () => {
+        document.body.classList.remove('in-page-print-mode', 'printing-group-sheet');
+      });
+
+      // 班別シートモーダル＆定型メニュー
+      document.querySelectorAll('[data-preset-menu]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset-menu');
+          const titleInput = document.getElementById('sheetTitleInput');
+          if (titleInput && preset) {
+            const today = new Date();
+            titleInput.value = `${today.getMonth() + 1}/${today.getDate()} ポイント練習：${preset}`;
+            saveAppState();
+          }
+        });
+      });
+
+      const showGroupSheetToast = (msg) => {
+        const fb = document.getElementById('groupSheetFeedback');
+        if (!fb) return;
+        fb.textContent = msg;
+        fb.classList.remove('hidden');
+        setTimeout(() => fb.classList.add('hidden'), 3500);
+      };
+
+      document.getElementById('btnCopyGroupSheetText')?.addEventListener('click', () => {
+        const text = generateGroupShareText();
+        if (!text) {
+          showGroupSheetToast('⚠️ 先にVDOTタブでA〜H班のいずれかにタイムを割り当ててください。');
+          return;
+        }
+        if (copyTextToClipboard(text)) showGroupSheetToast('✅ 部活LINE・連絡網用の班別設定テキストをコピーしました！');
+      });
+
+      document.getElementById('btnCopyGroupTextBanner')?.addEventListener('click', (e) => {
+        const text = generateGroupShareText();
+        if (text && copyTextToClipboard(text)) {
+          const btn = e.currentTarget;
+          const orig = btn.textContent;
+          btn.textContent = '✅ コピー完了！';
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        }
+      });
+
+      document.getElementById('btnDownloadGroupSheetHtml')?.addEventListener('click', () => {
+        renderGroupSheetModalContent();
+        exportPrintableHtmlDocument(true, false);
+        showGroupSheetToast('💾 印刷専用HTMLファイルを保存しました。');
+      });
+
+      const groupSheetModal = document.getElementById('groupSheetModal');
+      const openGroupSheet = () => { renderGroupSheetModalContent(); groupSheetModal?.classList.remove('hidden'); };
+      const closeGroupSheet = () => {
+        groupSheetModal?.classList.add('hidden');
+        document.body.classList.remove('printing-group-sheet', 'in-page-print-mode');
+      };
+      document.getElementById('btnGroupSheetModal')?.addEventListener('click', openGroupSheet);
+      document.getElementById('btnOpenGroupSheetFromBanner')?.addEventListener('click', openGroupSheet);
+      document.getElementById('btnCloseGroupSheetModal')?.addEventListener('click', closeGroupSheet);
+      document.getElementById('btnPrintGroupSheet')?.addEventListener('click', () => triggerPrintWorkflow(true));
+      groupSheetModal?.addEventListener('click', (e) => { if (e.target === groupSheetModal) closeGroupSheet(); });
+
+      // 各種解説モーダル
+      const bindModal = (modalId, openBtnId, closeBtnIds) => {
+        const modal = document.getElementById(modalId);
+        const close = () => modal?.classList.add('hidden');
+        if (openBtnId) document.getElementById(openBtnId)?.addEventListener('click', () => modal?.classList.remove('hidden'));
+        closeBtnIds.forEach(id => document.getElementById(id)?.addEventListener('click', close));
+        modal?.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      };
+      bindModal('rowDetailModal', null, ['btnCloseRowDetailModal']);
+      bindModal('paceGapModal', 'btnPaceGapModal', ['btnClosePaceGapModal', 'btnClosePaceGapModal2']);
+      bindModal('theoryModal', 'btnTheoryModal', ['btnCloseModal', 'btnCloseModal2']);
+      bindModal('workoutModal', 'btnWorkoutModal', ['btnCloseWorkoutModal', 'btnCloseWorkoutModal2']);
+
+      // 初期レンダリング
+      applyMobileViewUI();
+      updateTrFilterBtnUI();
+      updateAxisButtonsUI();
+      renderRun1to10Table();
+      renderRun10to25Table();
+      refreshVdotDisplay();
+      runReversePaceCalc(false);
+      runTargetDistCalc(false);
+      switchMainTab('run1to10');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
